@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+
+# Images tierces (photo réelle, capture de film) : pour la table uniquement, jamais publiées.
+assets/private/

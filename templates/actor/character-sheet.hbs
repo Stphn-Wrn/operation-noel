@@ -1,0 +1,90 @@
+<section class="noel-sheet-body">
+  <header class="noel-header">
+    <img src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" />
+    <div class="noel-identity">
+      <input class="noel-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "NOEL.Sheet.Name"}}" {{disabled (not editable)}} />
+      <input type="text" name="system.role" value="{{system.role}}" placeholder="{{localize "NOEL.Sheet.Role"}}" {{disabled (not editable)}} />
+      <input type="text" name="system.specialite" value="{{system.specialite}}" placeholder="{{localize "NOEL.Sheet.Specialty"}}" title="{{localize "NOEL.Sheet.Specialty"}}" {{disabled (not editable)}} />
+    </div>
+    <div class="noel-panache">
+      <span class="noel-label">{{localize "NOEL.Panache"}}</span>
+      <div class="noel-panache-row">
+        <button type="button" data-action="panache" data-amount="-1" title="{{localize "NOEL.Sheet.PanacheMinus"}}" {{disabled (not editable)}}><i class="fas fa-minus"></i></button>
+        <span class="noel-panache-value">{{system.panache}}</span>
+        <button type="button" data-action="panache" data-amount="1" title="{{localize "NOEL.Sheet.PanachePlus"}}" {{disabled (not editable)}}><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="noel-health {{#if ko}}is-ko{{/if}}">
+    <div class="noel-pv-box">
+      <span class="noel-label">{{localize "NOEL.Npc.Pv"}}</span>
+      <div class="noel-panache-row">
+        <button type="button" data-action="pv" data-amount="-1" {{disabled (not editable)}}><i class="fas fa-minus"></i></button>
+        <input type="number" name="system.pv.value" value="{{system.pv.value}}" {{disabled (not editable)}} />
+        <span>/</span>
+        <input type="number" name="system.pv.max" value="{{system.pv.max}}" {{disabled (not editable)}} />
+        <button type="button" data-action="pv" data-amount="1" {{disabled (not editable)}}><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+    <div class="noel-combat-buttons">
+      <button type="button" data-action="attack" data-mode="normal" title="{{localize "NOEL.Attack.NormalHint"}}" {{disabled (not editable)}}><i class="fas fa-hand-fist"></i> {{localize "NOEL.Attack.Modes.normal"}}</button>
+      <button type="button" data-action="attack" data-mode="spectacular" title="{{localize "NOEL.Attack.SpectacularHint"}}" {{disabled (not editable)}}><i class="fas fa-explosion"></i> {{localize "NOEL.Attack.Modes.spectacular"}}</button>
+      <button type="button" data-action="guard" class="{{#if system.garde}}is-active{{/if}}" title="{{localize "NOEL.Sheet.GuardHint"}}" {{disabled (not editable)}}><i class="fas fa-shield-halved"></i> {{#if system.garde}}{{localize "NOEL.Sheet.Guard"}}{{else}}{{localize "NOEL.Sheet.Defend"}}{{/if}}</button>
+    </div>
+    {{#if ko}}<p class="noel-ko-banner"><i class="fas fa-face-dizzy"></i> {{localize "NOEL.Health.KoBanner"}}</p>{{/if}}
+  </div>
+
+  <div class="noel-stats">
+    {{#each stats}}
+    <div class="noel-stat">
+      <button type="button" class="noel-roll" data-action="roll" data-stat="{{id}}" title="{{hint}}">
+        <i class="fas fa-dice-d20"></i> {{label}}
+      </button>
+      <input type="number" name="system.stats.{{id}}" value="{{value}}" {{disabled (not @root.editable)}} />
+    </div>
+    {{/each}}
+  </div>
+  <p class="noel-muted noel-center">{{localize "NOEL.Sheet.RollHint"}} · <a data-action="guide"><i class="fas fa-circle-question"></i> {{localize "NOEL.Guide.Open"}}</a></p>
+
+  <fieldset>
+    <legend>{{localize "NOEL.Sheet.Power"}}</legend>
+    <textarea name="system.pouvoir" rows="2" {{disabled (not editable)}}>{{system.pouvoir}}</textarea>
+    <label class="noel-checkbox"><input type="checkbox" name="system.pouvoirUtilise" {{checked system.pouvoirUtilise}} {{disabled (not editable)}} /> {{localize "NOEL.Sheet.PowerUsed"}}</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "NOEL.Sheet.Habit"}}</legend>
+    <input type="text" name="system.habitude" value="{{system.habitude}}" placeholder="{{localize "NOEL.Sheet.HabitHint"}}" {{disabled (not editable)}} />
+  </fieldset>
+
+  <fieldset class="noel-secret">
+    <legend><i class="fas fa-user-secret"></i> {{localize "NOEL.Sheet.Secret"}}</legend>
+    <textarea name="system.secret" rows="2" {{disabled (not editable)}}>{{system.secret}}</textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "NOEL.Sheet.Items"}}</legend>
+    {{#if items.length}}
+    <ul class="noel-items">
+      {{#each items}}
+      <li data-item-id="{{id}}">
+        <img src="{{img}}" alt="" />
+        <div class="noel-item-text"><strong>{{name}}</strong><span>{{effet}}</span></div>
+        {{#if heals}}<button type="button" data-action="itemUse" title="{{localize "NOEL.Sheet.UseHint"}}"><i class="fas fa-mug-hot"></i> {{localize "NOEL.Sheet.Use"}}{{#if (gt quantite 1)}} ×{{quantite}}{{/if}}</button>{{/if}}
+        {{#if degats}}<button type="button" data-action="itemRoll" title="{{localize "NOEL.Sheet.Damage"}}"><i class="fas fa-burst"></i> {{degats}}</button>{{/if}}
+        <button type="button" data-action="itemEdit" title="{{localize "NOEL.Sheet.Edit"}}"><i class="fas fa-pen"></i></button>
+        {{#if @root.editable}}<button type="button" data-action="itemDelete" title="{{localize "NOEL.Sheet.Delete"}}"><i class="fas fa-trash"></i></button>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="noel-muted">{{localize "NOEL.Sheet.NoItems"}}</p>
+    {{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "NOEL.Sheet.Notes"}}</legend>
+    <textarea name="system.notes" rows="3" {{disabled (not editable)}}>{{system.notes}}</textarea>
+  </fieldset>
+</section>

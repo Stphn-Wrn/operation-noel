@@ -1,0 +1,13 @@
+<div class="noel-card noel-attack {{#if hit}}is-hit{{else}}is-miss{{/if}}">
+  <header class="noel-card-title">
+    <i class="fas fa-hand-fist"></i> {{title}}{{#if target}} → {{target}}{{/if}}
+    {{#if panacheSpent}}<span class="noel-tag">+{{panacheSpent}} {{localize "NOEL.Panache"}}</span>{{/if}}
+  </header>
+  {{{roll}}}
+  <div class="noel-outcome">{{resultLabel}} <span class="noel-threshold">({{threshold}}+)</span>{{#if rescued}} <span class="noel-tag">{{localize "NOEL.Roll.Rescued"}}</span>{{/if}}</div>
+  {{#if complication}}<div class="noel-versus is-miss">{{localize "NOEL.Attack.Complication"}}</div>{{/if}}
+  <div class="noel-card-buttons">
+    {{#if hit}}<button type="button" data-noel-action="attackDamage"><i class="fas fa-burst"></i> {{localize "NOEL.Attack.Damage" formula=damage}}</button>{{/if}}
+    {{#if canRescue}}<button type="button" data-noel-action="rescueAttack"><i class="fas fa-star"></i> {{localize "NOEL.Attack.RescueButton"}}</button>{{/if}}
+  </div>
+</div>

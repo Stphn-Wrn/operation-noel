@@ -1,0 +1,12 @@
+<div class="noel-card noel-test is-{{outcome}}">
+  <header class="noel-card-title">
+    <i class="fas fa-dice-d20"></i> {{localize "NOEL.Roll.Test"}} : {{stat}}
+    {{#if panacheSpent}}<span class="noel-tag">+{{panacheSpent}} {{localize "NOEL.Panache"}}</span>{{/if}}
+  </header>
+  {{{roll}}}
+  <div class="noel-outcome">{{outcomeLabel}}{{#if rescued}} <span class="noel-tag">{{localize "NOEL.Roll.Rescued"}}</span>{{/if}}</div>
+  <div class="noel-card-buttons">
+    {{#if canRescue}}<button type="button" data-noel-action="rescue"><i class="fas fa-star"></i> {{localize "NOEL.Roll.RescueButton"}}</button>{{/if}}
+    {{#if isCatastrophe}}<button type="button" data-noel-action="catastrophe" data-noel-gm><i class="fas fa-bomb"></i> {{localize "NOEL.Console.Catastrophe"}}</button>{{/if}}
+  </div>
+</div>

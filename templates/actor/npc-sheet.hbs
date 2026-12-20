@@ -1,0 +1,53 @@
+<section class="noel-sheet-body">
+  <header class="noel-header">
+    <img src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" />
+    <div class="noel-identity">
+      <input class="noel-name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}} />
+      <input type="text" name="system.role" value="{{system.role}}" placeholder="{{localize "NOEL.Sheet.Role"}}" {{disabled (not editable)}} />
+    </div>
+  </header>
+
+  <div class="noel-npc-stats">
+    <div class="noel-npc-stat">
+      <span class="noel-label">{{localize "NOEL.Npc.Pv"}}</span>
+      <div class="noel-panache-row">
+        <button type="button" data-action="pv" data-amount="-1">-1</button>
+        <input type="number" name="system.pv.value" value="{{system.pv.value}}" {{disabled (not editable)}} />
+        <span>/</span>
+        <input type="number" name="system.pv.max" value="{{system.pv.max}}" {{disabled (not editable)}} />
+        <button type="button" data-action="pv" data-amount="1">+1</button>
+      </div>
+    </div>
+    {{#if quickDamage.length}}
+    <div class="noel-npc-quick">
+      {{#each quickDamage}}
+      <button type="button" data-action="pv" data-amount="-{{amount}}">{{label}} (−{{amount}})</button>
+      {{/each}}
+    </div>
+    {{/if}}
+    <div class="noel-npc-stat">
+      <span class="noel-label">{{localize "NOEL.Npc.Defense"}}</span>
+      <input type="number" name="system.defense" value="{{system.defense}}" {{disabled (not editable)}} />
+    </div>
+    <div class="noel-npc-stat">
+      <span class="noel-label">{{localize "NOEL.Npc.Attack"}}</span>
+      <div class="noel-panache-row">
+        <input type="text" name="system.attaque" value="{{system.attaque}}" {{disabled (not editable)}} />
+        <button type="button" data-action="attack" title="{{localize "NOEL.Npc.Roll"}}"><i class="fas fa-dice"></i></button>
+      </div>
+    </div>
+    <div class="noel-npc-stat">
+      <span class="noel-label">{{localize "NOEL.Npc.Weakness"}}</span>
+      <input type="text" name="system.faiblesse" value="{{system.faiblesse}}" {{disabled (not editable)}} />
+    </div>
+  </div>
+
+  <fieldset class="noel-description">
+    <legend>{{localize "NOEL.Npc.Description"}}</legend>
+    {{#if editable}}
+    <prose-mirror name="system.description" value="{{system.description}}" toggled="true">{{{descriptionHTML}}}</prose-mirror>
+    {{else}}
+    {{{descriptionHTML}}}
+    {{/if}}
+  </fieldset>
+</section>

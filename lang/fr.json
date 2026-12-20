@@ -1,0 +1,347 @@
+{
+  "TYPES": {
+    "Actor": {
+      "personnage": "Personnage",
+      "pnj": "PNJ"
+    },
+    "Item": {
+      "objet": "Objet absurde"
+    }
+  },
+  "NOEL": {
+    "Title": "Opération Noël",
+    "Panache": "Panache",
+    "Stats": {
+      "bricole": "Bricole",
+      "baratin": "Baratin",
+      "baston": "Baston"
+    },
+    "StatHints": {
+      "bricole": "Réparer, hacker, fabriquer, manipuler",
+      "baratin": "Négocier, mentir, convaincre, improviser",
+      "baston": "Combattre, intimider, foncer, résister"
+    },
+    "Outcomes": {
+      "catastrophe": "Échec catastrophique",
+      "complication": "Réussite avec complication",
+      "success": "Réussite",
+      "spectacular": "Réussite spectaculaire"
+    },
+    "Roll": {
+      "Title": "Test de {stat}",
+      "Test": "Test",
+      "SpendPanache": "Dépenser du Panache",
+      "PanacheOption": "{points} point(s) (+{bonus})",
+      "Roll": "Lancer",
+      "Rescued": "sauvé par le Panache",
+      "RescueButton": "Panache : réussite avec complication"
+    },
+    "Errors": {
+      "NotEnoughPanache": "Pas assez de Panache. Faites rire la table.",
+      "NoDamage": "Cet objet n'a pas de dégâts valides.",
+      "NoTarget": "Ciblez un ou plusieurs jetons pour leur appliquer les dégâts.",
+      "NoGM": "Aucun MJ connecté : le terminal est en grève.",
+      "NoHealTarget": "Ciblez le personnage à soigner."
+    },
+    "Chat": {
+      "Catastrophe": "Catastrophe ! ({roll})",
+      "Gift": "Mini-jeu cadeau — 90 secondes",
+      "GiftTarget": "Cible :",
+      "GiftConstraint": "Contrainte :",
+      "GiftRules": "Vote à main levée : originalité, cohérence, potentiel commercial, risque de catastrophe. Le gagnant gagne 1 Panache.",
+      "ApplyDamage": "Appliquer aux cibles",
+      "FragmentFound": "Fragment de clé {color} récupéré !",
+      "FragmentCount": "Clé d'accès : {found}/{total} fragments.",
+      "Hint": "Indice",
+      "SceneSlot": "Créneau : {minutes} minutes. On avance.",
+      "ServerOpened": "La salle serveur est ouverte",
+      "ServerOpenedBody": "Le Grinch vous attend, en costume trois pièces.",
+      "ApplyHeal": "Appliquer le soin",
+      "SecretFound": "Dossier secret trouvé"
+    },
+    "Fragments": {
+      "rouge": "rouge",
+      "bleu": "bleu",
+      "vert": "vert"
+    },
+    "Sheets": {
+      "Character": "Personnage (Opération Noël)",
+      "Npc": "PNJ (Opération Noël)",
+      "Item": "Objet (Opération Noël)"
+    },
+    "Sheet": {
+      "Name": "Nom",
+      "Role": "Fonction",
+      "Specialty": "Spécialité",
+      "PanacheMinus": "Dépenser 1 Panache",
+      "PanachePlus": "Regagner 1 Panache",
+      "RollHint": "Clic : test avec choix du Panache. Maj + clic : test direct.",
+      "Power": "Pouvoir",
+      "PowerUsed": "Utilisé cette scène",
+      "Habit": "Voix, démarche ou mauvaise habitude",
+      "HabitHint": "Parle uniquement en acronymes…",
+      "Secret": "Secret",
+      "Items": "Objets absurdes",
+      "NoItems": "Aucun objet. Le MJ en distribue en cours de partie.",
+      "Damage": "Lancer les dégâts",
+      "Edit": "Modifier",
+      "Delete": "Supprimer",
+      "Notes": "Notes",
+      "Defend": "Se défendre",
+      "Guard": "En garde (-3)",
+      "GuardHint": "Sacrifie l'action du tour : -3 dégâts sur la prochaine attaque reçue.",
+      "Use": "Utiliser",
+      "UseHint": "Soigne le personnage ciblé, ou le porteur"
+    },
+    "Npc": {
+      "Pv": "PV",
+      "Defense": "Défense",
+      "Attack": "Attaque",
+      "Roll": "Lancer l'attaque",
+      "Weakness": "Faiblesse",
+      "Description": "Répliques et actions"
+    },
+    "Item": {
+      "Damage": "Dégâts",
+      "Effect": "Effet",
+      "Heal": "Soin (PV)",
+      "FullHeal": "Récupération complète",
+      "Quantity": "Quantité"
+    },
+    "Console": {
+      "Title": "Console MJ",
+      "Session": "Session",
+      "Start": "Démarrer",
+      "Pause": "Pause",
+      "ResetTimer": "Remettre le chrono à zéro",
+      "ResetTimerConfirm": "Remettre le chrono et les indices à zéro et revenir au briefing ?",
+      "Left": "reste",
+      "Late": "Retard sur le planning :",
+      "GoldenRule": "Scène hors créneau : catastrophe, indice ou PNJ pressé. On avance.",
+      "Chaos": "Chaos",
+      "Hint": "Indice",
+      "Catastrophe": "Catastrophe D20",
+      "Gift": "Cadeau",
+      "Fragments": "Fragments de clé",
+      "PanacheGain": "A fait rire la table, exploité son défaut ou pris une décision absurde",
+      "NoCharacters": "Aucun personnage. Installez le scénario pour avoir les pré-tirés.",
+      "TerminalLocked": "Verrouillé — {attempts} tentative(s). Mot de passe : RUDOLPH88.",
+      "TerminalUnlocked": "Déverrouillé — les joueurs sont dans {location} ({visited} lieu(x) visité(s)).",
+      "ShowTerminal": "Montrer aux joueurs",
+      "HideTerminal": "Cacher aux joueurs",
+      "OpenTerminal": "Ouvrir",
+      "ResetTerminal": "Réinitialiser le terminal",
+      "Content": "Contenu",
+      "Install": "Installer le scénario",
+      "Companions": {
+        "dice-clock": "Horloges à dés : preset « Avant minuit »",
+        "synced-youtube-player": "Lecteur YouTube synchronisé : musique de la pause"
+      },
+      "Team": "Équipe",
+      "Discoveries": "Images trouvées : {found}/{total}",
+      "ShowImage": "Montrer à toute la table"
+    },
+    "Terminal": {
+      "Title": "Terminal du Pôle Nord"
+    },
+    "Install": {
+      "Title": "Opération Noël, bordel !",
+      "Offer": "Installer le scénario dans ce monde ? Pré-tirés, PNJ, objets absurdes, tables aléatoires, guide du joueur et livret MJ, dans des dossiers « Opération Noël ».",
+      "Done": "{count} document(s) installé(s) dans les dossiers « Opération Noël ».",
+      "UpToDate": "Le scénario est déjà installé.",
+      "Refreshed": "{count} journal(aux) mis à jour : livret MJ et guide du joueur."
+    },
+    "Health": {
+      "Hit": "{name} encaisse {taken} ({value}/{max} PV)",
+      "Healed": "{name} récupère {healed} PV ({value}/{max})",
+      "Used": "{name} utilise : {item}.",
+      "HealRequest": "{item} pour {target}",
+      "GuardUsed": "La garde absorbe 3 points.",
+      "Severity": {
+        "bobo": "Petit bobo, humiliation.",
+        "serieux": "Coup sérieux, blessure cartoon.",
+        "gros": "Gros impact, projection spectaculaire !"
+      },
+      "KnockedOut": "{name} est KO : {how}. Pas mort, juste indisponible.",
+      "KoFlavors": {
+        "Unconscious": "inconscient, avec des étoiles autour de la tête",
+        "Gifts": "enseveli sous des cadeaux",
+        "Printer": "coincé dans une imprimante",
+        "Tinsel": "ligoté par une guirlande électrique",
+        "Meeting": "convoqué en réunion d'urgence (même effet que l'inconscience)"
+      },
+      "Revived": "{name} se relève !",
+      "KoBanner": "KO : ne peut plus agir normalement. Un allié peut le relever (action + idée absurde, ou soin). +3 PV après la scène."
+    },
+    "Attack": {
+      "Modes": {
+        "normal": "Attaque",
+        "spectacular": "Attaque spectaculaire"
+      },
+      "NormalHint": "1d20 + Baston contre la Défense de la cible (12 sans cible), 1d6 dégâts",
+      "SpectacularHint": "1d20 + Baston contre la Défense de la cible (12 sans cible), 1d6 + 2 dégâts, complication si raté",
+      "Hit": "Touché !",
+      "Miss": "Raté",
+      "Complication": "Attaque spectaculaire ratée : complication !",
+      "Damage": "Dégâts ({formula})",
+      "RescueButton": "Panache : toucher avec complication"
+    },
+    "Guide": {
+      "Open": "Guide du joueur",
+      "Missing": "Le guide n'est pas encore installé : le MJ doit cliquer sur « Installer le scénario » dans sa console."
+    },
+    "Explorer": {
+      "User": "collaborateur",
+      "Password": "Mot de passe",
+      "Home": "Pôle Nord",
+      "Up": "Dossier parent",
+      "Places": "Lieux",
+      "Close": "Fermer",
+      "Empty": "Ce dossier est vide.",
+      "Address": "Aller à…",
+      "AddressHint": "Tapez un chemin puis Entrée : /cantine, ../garage, ou le nom d'un dossier"
+    },
+    "Controls": {
+      "Select": "Sélection"
+    },
+    "Race": {
+      "Title": "Course de traîneau",
+      "Show": "Montrer la course",
+      "Hide": "Cacher la course",
+      "Open": "Ouvrir la course",
+      "Intro": "Chacun prend un poste. Pendant la course, chaque poste voit son propre écran et joue avec ses propres touches. Le pilote conduit à l'aveugle : les autres doivent le guider à voix haute !",
+      "RolesTitle": "Postes",
+      "Nobody": "— personne —",
+      "Waiting": "En attente du départ donné par le MJ.",
+      "Start": "Départ !",
+      "StartHint": "Lance la course chez toute la table. Les postes ne changent plus jusqu'à l'arrivée.",
+      "Status": {
+        "lobby": "Postes en cours de choix",
+        "running": "Course en cours",
+        "finished": "Course terminée"
+      },
+      "Spectator": "Vous êtes passager : vous voyez la piste et les obstacles. Aidez qui vous voulez, à voix haute !",
+      "Overview": "Vue d'ensemble",
+      "Progress": "{distance} / {total} m",
+      "Collisions": "Collisions : {count}",
+      "GiftsLost": "Cadeaux perdus : {count}",
+      "Fog": "Brouillard total. Écoutez le copilote !",
+      "Crash": "BOUM !",
+      "Speed": "Vitesse",
+      "Heat": "Température du moteur",
+      "Stalled": "Moteur calé ! Il repart dans quelques secondes.",
+      "Overheating": "Attention, ça chauffe !",
+      "EngineOk": "Le moteur ronronne.",
+      "PromptTitle": "Un renne se déconcentre ! Tapez",
+      "Sulk": "Les rennes boudent : vitesse bridée !",
+      "Calm": "Les rennes avancent, concentrés.",
+      "SlideTitle": "Un cadeau glisse ! Rattrapez-le",
+      "SlideLeft": "← à gauche : Q",
+      "SlideRight": "à droite : D →",
+      "CargoOk": "Cargaison stable.",
+      "Cargo": "Sauvés : {saved} · perdus : {lost}",
+      "OnCourse": "Cap tenu.",
+      "OffCourse": "Hors cap ! Le traîneau avance deux fois moins vite.",
+      "CallTitle": "La tour demande le code de vol !",
+      "CallWhere": "Il est affiché chez : {role}",
+      "Typed": "Saisi : {typed}",
+      "RadioIdle": "Radio : silence. La tour peut appeler à tout moment.",
+      "Hold": "La tour vous bride : vitesse limitée !",
+      "Code": "Code de vol pour la radio : {code}",
+      "CodeOverview": "Code de vol {code}, affiché chez : {role}",
+      "FinishButton": "Arrivée narrative",
+      "FinishHint": "Trop long ? Arrête la course : le traîneau arrive au Grand Sapin et le fragment bleu est récupéré.",
+      "Reset": "Nouvelle course",
+      "Finished": "Arrivée au Grand Sapin !",
+      "FinishedBody": "Le traîneau touche la balise du Grand Sapin. Le fragment bleu est à vous.",
+      "ArrivalRace": "Le traîneau touche la balise du Grand Sapin : fragment bleu récupéré !",
+      "ArrivalLate": "Le traîneau arrive au Grand Sapin, en retard mais entier : fragment bleu récupéré !",
+      "ArrivalNarrative": "Le traîneau arrive au Grand Sapin, cahin-caha : fragment bleu récupéré !",
+      "SummaryTime": "Temps : {time}",
+      "SummaryCollisions": "Collisions : {count}",
+      "GiftsLostCount": "Cadeaux perdus en route : {count}.",
+      "SummaryCrew": "Cadeaux rattrapés : {saved} · rennes calmés : {calmed} · appels de la tour réussis : {calls}",
+      "Roles": {
+        "pilote": {
+          "name": "Pilote",
+          "hint": "Choisit la direction, à l'aveugle.",
+          "keys": "← →"
+        },
+        "copilote": {
+          "name": "Copilote",
+          "hint": "Voit les obstacles et annonce les manœuvres.",
+          "keys": "À la voix"
+        },
+        "mecanicien": {
+          "name": "Mécanicien",
+          "hint": "Gère l'accélération sans faire surchauffer le moteur.",
+          "keys": "↑ ↓"
+        },
+        "dresseur": {
+          "name": "Dresseur",
+          "hint": "S'occupe des rennes quand ils se déconcentrent.",
+          "keys": "R E N S"
+        },
+        "gardien": {
+          "name": "Gardien des cadeaux",
+          "hint": "Rattrape les cadeaux qui glissent.",
+          "keys": "Q (gauche) · D (droite)"
+        },
+        "navigateur": {
+          "name": "Navigateur",
+          "hint": "Garde l'aiguille de la boussole festive sur le cap.",
+          "keys": "J (gauche) · L (droite)"
+        },
+        "radio": {
+          "name": "Radio",
+          "hint": "Répond à la tour de contrôle avec le code de vol.",
+          "keys": "Chiffres 0 à 9"
+        }
+      },
+      "Obstacles": {
+        "sapin": "Sapin",
+        "bonhomme": "Bonhomme de neige",
+        "inspecteur": "Inspecteur fiscal",
+        "travaux": "Panneau « travaux »"
+      },
+      "GmPlayOff": "Mode test : jouer tous les postes",
+      "GmPlayOn": "Mode test activé",
+      "GmPlayHint": "Pour essayer la course seul : vous recevez les écrans et les touches de tous les postes attribués. Réglage propre à votre navigateur.",
+      "Practice": "Entraînement",
+      "PracticeHint": "Faites d'abord un entraînement : chacun découvre son poste, rien ne compte. Puis lancez la vraie course.",
+      "PracticeBanner": "Entraînement : rien ne compte. Lisez la consigne de votre poste et essayez votre geste. Le MJ arrête quand tout le monde est coché.",
+      "PracticeEnd": "Terminer l'entraînement",
+      "LearnedTitle": "Gestes réussis",
+      "LearnedYes": "✓ Compris ! Tu es prêt.",
+      "LearnedNo": "À toi d'essayer…",
+      "Tutorial": {
+        "pilote": "Tu ne vois rien du tout : ni la piste, ni les obstacles. Écoute le copilote et change de couloir avec ← et →. Essaie dès maintenant.",
+        "copilote": "Toi seul vois les obstacles qui descendent. Annonce-les à voix haute au pilote : « Sapin au milieu, va à gauche ! ». Coché quand le pilote esquive un obstacle.",
+        "mecanicien": "↑ accélère, ↓ ralentit. Au-dessus de 2, le moteur chauffe : si la jauge est pleine, il cale 3 secondes. Essaie de changer la vitesse.",
+        "dresseur": "Quand un renne fait un caprice, une lettre s'affiche en grand : tape-la (R, E, N ou S) avant la fin de la barre. Une mauvaise lettre et les rennes boudent.",
+        "gardien": "Quand un cadeau glisse, une flèche montre son côté : Q (ou A) pour la gauche, D pour la droite, avant la fin de la barre, sinon il tombe.",
+        "navigateur": "L'aiguille de la boussole dérive toute seule. Garde-la dans la zone verte avec J (gauche) et L (droite), sinon le traîneau ralentit.",
+        "radio": "La tour de contrôle demande un code à deux chiffres. Il s'affiche sur l'écran d'un autre poste : demande-le à voix haute, puis tape-le."
+      },
+      "Blind": "Tu ne vois rien. Écoute ton équipe et tourne au bon moment.",
+      "StageLabel": "Étape {index}/{total} : {name}",
+      "Stages": {
+        "atelier": {
+          "name": "Décollage de l'atelier",
+          "text": "Les portes de l'atelier s'ouvrent. Prenez vos marques !"
+        },
+        "foret": {
+          "name": "Traversée de la forêt de sapins",
+          "text": "Les sapins se resserrent. Copilote, ouvre l'œil !"
+        },
+        "tempete": {
+          "name": "Tempête au-dessus du Grand Sapin",
+          "text": "Vent, neige, la tour s'affole. Tenez bon jusqu'au bout !"
+        }
+      },
+      "PromptIdle": "Les rennes sont sages… pour l'instant.",
+      "SlideIdle": "Tout est bien arrimé.",
+      "CallIdle": "La tour est silencieuse."
+    }
+  }
+}

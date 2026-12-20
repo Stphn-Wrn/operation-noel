@@ -1,0 +1,347 @@
+{
+  "TYPES": {
+    "Actor": {
+      "personnage": "Character",
+      "pnj": "NPC"
+    },
+    "Item": {
+      "objet": "Absurd item"
+    }
+  },
+  "NOEL": {
+    "Title": "Operation Christmas",
+    "Panache": "Panache",
+    "Stats": {
+      "bricole": "Tinker",
+      "baratin": "Blather",
+      "baston": "Brawl"
+    },
+    "StatHints": {
+      "bricole": "Repair, hack, build, handle",
+      "baratin": "Negotiate, lie, convince, improvise",
+      "baston": "Fight, intimidate, charge, endure"
+    },
+    "Outcomes": {
+      "catastrophe": "Catastrophic failure",
+      "complication": "Success with a complication",
+      "success": "Success",
+      "spectacular": "Spectacular success"
+    },
+    "Roll": {
+      "Title": "{stat} test",
+      "Test": "Test",
+      "SpendPanache": "Spend Panache",
+      "PanacheOption": "{points} point(s) (+{bonus})",
+      "Roll": "Roll",
+      "Rescued": "saved by Panache",
+      "RescueButton": "Panache: success with a complication"
+    },
+    "Errors": {
+      "NotEnoughPanache": "Not enough Panache. Make the table laugh.",
+      "NoDamage": "This item has no valid damage.",
+      "NoTarget": "Target one or more tokens to apply the damage.",
+      "NoGM": "No GM connected: the terminal is on strike.",
+      "NoHealTarget": "Target the character to heal."
+    },
+    "Chat": {
+      "Catastrophe": "Catastrophe! ({roll})",
+      "Gift": "Gift mini-game — 90 seconds",
+      "GiftTarget": "Target:",
+      "GiftConstraint": "Constraint:",
+      "GiftRules": "Show of hands: originality, consistency, sales potential, risk of disaster. The winner gains 1 Panache.",
+      "ApplyDamage": "Apply to targets",
+      "FragmentFound": "{color} key fragment recovered!",
+      "FragmentCount": "Access key: {found}/{total} fragments.",
+      "Hint": "Hint",
+      "SceneSlot": "Time slot: {minutes} minutes. Keep moving.",
+      "ServerOpened": "The server room is open",
+      "ServerOpenedBody": "The Grinch is waiting for you, in a three-piece suit.",
+      "ApplyHeal": "Apply healing",
+      "SecretFound": "Secret folder found"
+    },
+    "Fragments": {
+      "rouge": "Red",
+      "bleu": "Blue",
+      "vert": "Green"
+    },
+    "Sheets": {
+      "Character": "Character (Operation Christmas)",
+      "Npc": "NPC (Operation Christmas)",
+      "Item": "Item (Operation Christmas)"
+    },
+    "Sheet": {
+      "Name": "Name",
+      "Role": "Job",
+      "Specialty": "Specialty",
+      "PanacheMinus": "Spend 1 Panache",
+      "PanachePlus": "Regain 1 Panache",
+      "RollHint": "Click: test with Panache choice. Shift + click: roll straight away.",
+      "Power": "Power",
+      "PowerUsed": "Used this scene",
+      "Habit": "Voice, walk or bad habit",
+      "HabitHint": "Only speaks in acronyms…",
+      "Secret": "Secret",
+      "Items": "Absurd items",
+      "NoItems": "No items. The GM hands some out during the game.",
+      "Damage": "Roll damage",
+      "Edit": "Edit",
+      "Delete": "Delete",
+      "Notes": "Notes",
+      "Defend": "Defend",
+      "Guard": "On guard (-3)",
+      "GuardHint": "Gives up this turn's action: -3 damage on the next attack received.",
+      "Use": "Use",
+      "UseHint": "Heals the targeted character, or the bearer"
+    },
+    "Npc": {
+      "Pv": "HP",
+      "Defense": "Defense",
+      "Attack": "Attack",
+      "Roll": "Roll the attack",
+      "Weakness": "Weakness",
+      "Description": "Lines and actions"
+    },
+    "Item": {
+      "Damage": "Damage",
+      "Effect": "Effect",
+      "Heal": "Healing (HP)",
+      "FullHeal": "Full recovery",
+      "Quantity": "Quantity"
+    },
+    "Console": {
+      "Title": "GM Console",
+      "Session": "Session",
+      "Start": "Start",
+      "Pause": "Pause",
+      "ResetTimer": "Reset the timer",
+      "ResetTimerConfirm": "Reset the timer and hints and go back to the briefing?",
+      "Left": "left",
+      "Late": "Behind schedule:",
+      "GoldenRule": "Scene over its slot: catastrophe, hint or a hurried NPC. Keep moving.",
+      "Chaos": "Chaos",
+      "Hint": "Hint",
+      "Catastrophe": "D20 catastrophe",
+      "Gift": "Gift",
+      "Fragments": "Key fragments",
+      "PanacheGain": "Made the table laugh, played their flaw or made an absurd decision",
+      "NoCharacters": "No characters. Install the scenario to get the pregens.",
+      "TerminalLocked": "Locked — {attempts} attempt(s). Password: RUDOLPH88.",
+      "TerminalUnlocked": "Unlocked — the players are in {location} ({visited} place(s) visited).",
+      "ShowTerminal": "Show to players",
+      "HideTerminal": "Hide from players",
+      "OpenTerminal": "Open",
+      "ResetTerminal": "Reset the terminal",
+      "Content": "Content",
+      "Install": "Install the scenario",
+      "Companions": {
+        "dice-clock": "Dice Clocks: \"Before midnight\" preset",
+        "synced-youtube-player": "Synced YouTube Player: music for the break"
+      },
+      "Team": "Team",
+      "Discoveries": "Images found: {found}/{total}",
+      "ShowImage": "Show to the whole table"
+    },
+    "Terminal": {
+      "Title": "North Pole Terminal"
+    },
+    "Install": {
+      "Title": "Operation Christmas",
+      "Offer": "Install the scenario in this world? Pregens, NPCs, absurd items, random tables, player guide and GM handbook, in \"Opération Noël\" folders.",
+      "Done": "{count} document(s) installed in the \"Opération Noël\" folders.",
+      "UpToDate": "The scenario is already installed.",
+      "Refreshed": "{count} journal(s) updated: GM handbook and player guide."
+    },
+    "Health": {
+      "Hit": "{name} takes {taken} ({value}/{max} HP)",
+      "Healed": "{name} recovers {healed} HP ({value}/{max})",
+      "Used": "{name} uses: {item}.",
+      "HealRequest": "{item} for {target}",
+      "GuardUsed": "The guard absorbs 3 points.",
+      "Severity": {
+        "bobo": "A small boo-boo, mostly humiliation.",
+        "serieux": "A serious blow, cartoon injury.",
+        "gros": "Big impact, spectacular knockback!"
+      },
+      "KnockedOut": "{name} is KO: {how}. Not dead, just unavailable.",
+      "KoFlavors": {
+        "Unconscious": "unconscious, with stars circling their head",
+        "Gifts": "buried under presents",
+        "Printer": "stuck in a printer",
+        "Tinsel": "tied up in electric tinsel",
+        "Meeting": "called into an emergency meeting (same effect as unconsciousness)"
+      },
+      "Revived": "{name} gets back up!",
+      "KoBanner": "KO: cannot act normally. An ally can get them up (an action + an absurd idea, or healing). +3 HP after the scene."
+    },
+    "Attack": {
+      "Modes": {
+        "normal": "Attack",
+        "spectacular": "Spectacular attack"
+      },
+      "NormalHint": "1d20 + Brawl against the target's Defense (12 without a target), 1d6 damage",
+      "SpectacularHint": "1d20 + Brawl against the target's Defense (12 without a target), 1d6 + 2 damage, complication on a miss",
+      "Hit": "Hit!",
+      "Miss": "Miss",
+      "Complication": "Spectacular attack missed: complication!",
+      "Damage": "Damage ({formula})",
+      "RescueButton": "Panache: hit with a complication"
+    },
+    "Guide": {
+      "Open": "Player guide",
+      "Missing": "The guide is not installed yet: the GM must click \"Install the scenario\" in their console."
+    },
+    "Explorer": {
+      "User": "collaborator",
+      "Password": "Password",
+      "Home": "North Pole",
+      "Up": "Parent folder",
+      "Places": "Places",
+      "Close": "Close",
+      "Empty": "This folder is empty.",
+      "Address": "Go to…",
+      "AddressHint": "Type a path then Enter: /cantine, ../garage, or a folder name"
+    },
+    "Controls": {
+      "Select": "Select"
+    },
+    "Race": {
+      "Title": "Sleigh race",
+      "Show": "Show the race",
+      "Hide": "Hide the race",
+      "Open": "Open the race",
+      "Intro": "Everyone takes a post. During the race, each post sees its own screen and plays with its own keys. The pilot drives blind: the others must guide them out loud!",
+      "RolesTitle": "Posts",
+      "Nobody": "— nobody —",
+      "Waiting": "Waiting for the GM to start.",
+      "Start": "Go!",
+      "StartHint": "Starts the race for the whole table. Posts are locked until the finish.",
+      "Status": {
+        "lobby": "Choosing posts",
+        "running": "Race in progress",
+        "finished": "Race over"
+      },
+      "Spectator": "You're a passenger: you see the track and the obstacles. Help whoever you like, out loud!",
+      "Overview": "Overview",
+      "Progress": "{distance} / {total} m",
+      "Collisions": "Collisions: {count}",
+      "GiftsLost": "Gifts lost: {count}",
+      "Fog": "Thick fog. Listen to the co-pilot!",
+      "Crash": "BOOM!",
+      "Speed": "Speed",
+      "Heat": "Engine temperature",
+      "Stalled": "Engine stalled! It restarts in a few seconds.",
+      "Overheating": "Careful, it's heating up!",
+      "EngineOk": "The engine purrs.",
+      "PromptTitle": "A reindeer loses focus! Type",
+      "Sulk": "The reindeer are sulking: speed capped!",
+      "Calm": "The reindeer run, focused.",
+      "SlideTitle": "A gift is sliding! Catch it",
+      "SlideLeft": "← left: Q",
+      "SlideRight": "right: D →",
+      "CargoOk": "Cargo stable.",
+      "Cargo": "Saved: {saved} · lost: {lost}",
+      "OnCourse": "On course.",
+      "OffCourse": "Off course! The sleigh moves at half speed.",
+      "CallTitle": "The tower wants the flight code!",
+      "CallWhere": "It is shown on: {role}",
+      "Typed": "Typed: {typed}",
+      "RadioIdle": "Radio: silence. The tower may call at any time.",
+      "Hold": "The tower is holding you: speed capped!",
+      "Code": "Flight code for the radio: {code}",
+      "CodeOverview": "Flight code {code}, shown to: {role}",
+      "FinishButton": "Narrative finish",
+      "FinishHint": "Too long? Stops the race: the sleigh reaches the Great Fir and the blue fragment is recovered.",
+      "Reset": "New race",
+      "Finished": "The Great Fir is reached!",
+      "FinishedBody": "The sleigh touches the beacon on the Great Fir. The blue fragment is yours.",
+      "ArrivalRace": "The sleigh touches the Great Fir beacon: blue fragment recovered!",
+      "ArrivalLate": "The sleigh reaches the Great Fir, late but in one piece: blue fragment recovered!",
+      "ArrivalNarrative": "The sleigh limps to the Great Fir: blue fragment recovered!",
+      "SummaryTime": "Time: {time}",
+      "SummaryCollisions": "Collisions: {count}",
+      "GiftsLostCount": "Gifts lost on the way: {count}.",
+      "SummaryCrew": "Gifts caught: {saved} · reindeer calmed: {calmed} · tower calls answered: {calls}",
+      "Roles": {
+        "pilote": {
+          "name": "Pilot",
+          "hint": "Chooses the direction, blind.",
+          "keys": "← →"
+        },
+        "copilote": {
+          "name": "Co-pilot",
+          "hint": "Sees the obstacles and calls the manoeuvres.",
+          "keys": "By voice"
+        },
+        "mecanicien": {
+          "name": "Mechanic",
+          "hint": "Handles the throttle without overheating the engine.",
+          "keys": "↑ ↓"
+        },
+        "dresseur": {
+          "name": "Handler",
+          "hint": "Looks after the reindeer when they lose focus.",
+          "keys": "R E N S"
+        },
+        "gardien": {
+          "name": "Gift keeper",
+          "hint": "Catches the sliding gifts.",
+          "keys": "Q (left) · D (right)"
+        },
+        "navigateur": {
+          "name": "Navigator",
+          "hint": "Keeps the festive compass needle on course.",
+          "keys": "J (left) · L (right)"
+        },
+        "radio": {
+          "name": "Radio",
+          "hint": "Answers the control tower with the flight code.",
+          "keys": "Digits 0 to 9"
+        }
+      },
+      "Obstacles": {
+        "sapin": "Fir tree",
+        "bonhomme": "Snowman",
+        "inspecteur": "Tax inspector",
+        "travaux": "\"Roadworks\" sign"
+      },
+      "GmPlayOff": "Test mode: play every post",
+      "GmPlayOn": "Test mode on",
+      "GmPlayHint": "To try the race alone: you get the screens and keys of every assigned post. Only affects your browser.",
+      "Practice": "Practice",
+      "PracticeHint": "Run a practice first: everyone discovers their post, nothing counts. Then start the real race.",
+      "PracticeBanner": "Practice: nothing counts. Read your post's instructions and try your move. The GM stops once everyone is ticked.",
+      "PracticeEnd": "End practice",
+      "LearnedTitle": "Moves mastered",
+      "LearnedYes": "✓ Got it! You're ready.",
+      "LearnedNo": "Your turn to try…",
+      "Tutorial": {
+        "pilote": "You can't see anything: no track, no obstacles. Listen to the co-pilot and change lanes with ← and →. Try it now.",
+        "copilote": "Only you can see the obstacles coming. Call them out to the pilot: \"Tree in the middle, go left!\". Ticked when the pilot dodges an obstacle.",
+        "mecanicien": "↑ speeds up, ↓ slows down. Above 2 the engine heats up: if the gauge fills, it stalls for 3 seconds. Try changing speed.",
+        "dresseur": "When a reindeer throws a tantrum, a big letter appears: type it (R, E, N or S) before the bar runs out. Wrong letter and the reindeer sulk.",
+        "gardien": "When a gift slides, an arrow shows its side: Q (or A) for left, D for right, before the bar runs out, or it falls.",
+        "navigateur": "The compass needle drifts on its own. Keep it in the green zone with J (left) and L (right), or the sleigh slows down.",
+        "radio": "The control tower asks for a two-digit code. It shows on another post's screen: ask for it out loud, then type it."
+      },
+      "Blind": "You can't see a thing. Listen to your crew and steer at the right moment.",
+      "StageLabel": "Stage {index}/{total}: {name}",
+      "Stages": {
+        "atelier": {
+          "name": "Take-off from the workshop",
+          "text": "The workshop doors open. Get ready!"
+        },
+        "foret": {
+          "name": "Through the fir forest",
+          "text": "The trees close in. Co-pilot, eyes open!"
+        },
+        "tempete": {
+          "name": "Storm over the Great Fir",
+          "text": "Wind, snow, the tower is panicking. Hold on to the end!"
+        }
+      },
+      "PromptIdle": "The reindeer behave… for now.",
+      "SlideIdle": "Everything is strapped down.",
+      "CallIdle": "The tower is quiet."
+    }
+  }
+}

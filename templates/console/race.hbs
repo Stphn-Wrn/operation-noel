@@ -1,0 +1,150 @@
+<div class="noel-race-body is-{{status}}"{{#if isRunning}} data-live="stage" data-stage="atelier"{{/if}}>
+  {{#if isLobby}}
+  <section class="noel-race-lobby">
+    <p>{{localize "NOEL.Race.Intro"}}</p>
+    <div class="noel-roles-grid">
+      {{#each roles}}
+      <label class="noel-role">
+        <span><i class="fas {{icon}}"></i> {{name}}</span>
+        <small>{{hint}}</small>
+        <select data-role="{{id}}">
+          <option value="">{{localize "NOEL.Race.Nobody"}}</option>
+          {{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}} {{#if taken}}disabled{{/if}}>{{name}}</option>{{/each}}
+        </select>
+        <kbd>{{keys}}</kbd>
+      </label>
+      {{/each}}
+    </div>
+    {{#if isGM}}
+    <div class="noel-race-launch">
+      <button type="button" class="noel-race-practice" data-action="practice" title="{{localize "NOEL.Race.PracticeHint"}}"><i class="fas fa-graduation-cap"></i> {{localize "NOEL.Race.Practice"}}</button>
+      <button type="button" class="noel-race-start" data-action="start" title="{{localize "NOEL.Race.StartHint"}}"><i class="fas fa-flag-checkered"></i> {{localize "NOEL.Race.Start"}}</button>
+    </div>
+    <p class="noel-muted">{{localize "NOEL.Race.PracticeHint"}}</p>
+    {{else}}
+    <p class="noel-muted">{{localize "NOEL.Race.Waiting"}}</p>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if isRunning}}
+  <header class="noel-live-header">
+    <div class="noel-progress"><div class="noel-progress-bar" data-live="progressBar"></div><span data-live="progress"></span></div>
+    <span><i class="fas fa-stopwatch"></i> <span data-live="time">0:00</span></span>
+    <span><i class="fas fa-car-burst"></i> <span data-live="collisions"></span></span>
+    <span><i class="fas fa-gift"></i> <span data-live="gifts"></span></span>
+  </header>
+  <p class="noel-stage-label"><i class="fas fa-flag"></i> <span data-live="stageLabel"></span></p>
+  <div class="noel-stage-banner" data-live="stageBanner"></div>
+  {{#if practice}}<p class="noel-practice-banner"><i class="fas fa-graduation-cap"></i> {{localize "NOEL.Race.PracticeBanner"}}</p>{{/if}}
+  {{#if spectator}}<p class="noel-muted">{{localize "NOEL.Race.Spectator"}}</p>{{/if}}
+  <div class="noel-panels">
+    {{#each panels}}
+    <section class="noel-panel is-{{id}}" data-panel="{{id}}">
+      <h3><i class="fas {{icon}}"></i> {{name}} <kbd>{{keys}}</kbd></h3>
+      {{#if @root.practice}}
+      {{#if overview}}
+      <p class="noel-gauge-label">{{localize "NOEL.Race.LearnedTitle"}}</p>
+      <ul class="noel-learned-list" data-live="learned" data-role="{{id}}"></ul>
+      {{else}}
+      <p class="noel-tutorial">{{tutorial}}</p>
+      <p class="noel-learned" data-live="learned" data-role="{{id}}"></p>
+      {{/if}}
+      {{/if}}
+
+      {{#if blind}}
+      <div class="noel-road noel-blind">
+        <p>{{localize "NOEL.Race.Blind"}}</p>
+        <div class="noel-reins" data-live="reins"></div>
+        <div class="noel-crash" data-live="crash">{{localize "NOEL.Race.Crash"}}</div>
+      </div>
+      {{/if}}
+
+      {{#if road}}
+      <div class="noel-road{{#if fog}} is-fog{{/if}}" data-live="road">
+        <div class="noel-lane"></div><div class="noel-lane"></div><div class="noel-lane"></div>
+        <div class="noel-obstacles" data-live="obstacles"></div>
+        <div class="noel-sleigh" data-live="sleigh"><span class="noel-sleigh-sprite"></span></div>
+        {{#if fog}}<div class="noel-fog">{{localize "NOEL.Race.Fog"}}</div>{{/if}}
+        <div class="noel-crash" data-live="crash">{{localize "NOEL.Race.Crash"}}</div>
+      </div>
+      {{/if}}
+
+      {{#if engine}}
+      <div class="noel-scene noel-engine-scene" data-live="engineScene">
+        <div class="noel-smoke"><span></span><span></span><span></span></div>
+        <div class="noel-sprite noel-moteur"></div>
+      </div>
+      <p class="noel-gauge-label">{{localize "NOEL.Race.Speed"}}</p>
+      <div class="noel-speed" data-live="speed"><span></span><span></span><span></span><span></span></div>
+      <p class="noel-gauge-label">{{localize "NOEL.Race.Heat"}}</p>
+      <div class="noel-heat"><div class="noel-heat-bar" data-live="heat"></div></div>
+      <p class="noel-status" data-live="engine"></p>
+      {{/if}}
+
+      {{#if reindeer}}
+      <div class="noel-scene noel-reindeer-scene" data-live="reindeerScene">
+        <div class="noel-sprite noel-renne"></div>
+      </div>
+      <div class="noel-callout" data-live="prompt" data-idle="{{localize "NOEL.Race.PromptIdle"}}"></div>
+      <div class="noel-countdown"><div data-live="promptTimer"></div></div>
+      <p class="noel-status" data-live="reindeer"></p>
+      {{/if}}
+
+      {{#if cargo}}
+      <div class="noel-scene noel-cargo-scene" data-live="cargoScene">
+        <div class="noel-sprite noel-cargaison"></div>
+        <div class="noel-sprite noel-cadeau"></div>
+      </div>
+      <div class="noel-callout" data-live="slide" data-idle="{{localize "NOEL.Race.SlideIdle"}}"></div>
+      <div class="noel-countdown"><div data-live="slideTimer"></div></div>
+      <p class="noel-status" data-live="cargo"></p>
+      {{/if}}
+
+      {{#if compass}}
+      <div class="noel-scene noel-compass-scene"><div class="noel-compass-dial" data-live="needle"><div class="noel-compass-hand"></div></div></div>
+      <p class="noel-status" data-live="course"></p>
+      {{/if}}
+
+      {{#if radio}}
+      <div class="noel-scene noel-radio-scene" data-live="radioScene">
+        <div class="noel-sprite noel-tour"></div>
+      </div>
+      <div class="noel-callout" data-live="call" data-idle="{{localize "NOEL.Race.CallIdle"}}"></div>
+      <div class="noel-countdown"><div data-live="callTimer"></div></div>
+      <p class="noel-status" data-live="radio"></p>
+      {{/if}}
+
+      {{#if overview}}
+      <ul class="noel-overview" data-live="overview"></ul>
+      {{/if}}
+
+      <p class="noel-code" data-live="code" data-role="{{id}}"></p>
+    </section>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if isFinished}}
+  <section class="noel-race-finished">
+    <i class="fas fa-key"></i>
+    <h3>{{localize "NOEL.Race.Finished"}}</h3>
+    <p>{{arrival}}</p>
+    {{#each summary}}<p>{{this}}</p>{{/each}}
+  </section>
+  {{/if}}
+
+  {{#if isGM}}
+  <footer class="noel-race-gm">
+    <button type="button" data-action="toggleGmPlay" class="{{#if gmPlaysAll}}is-active{{/if}}" title="{{localize "NOEL.Race.GmPlayHint"}}"><i class="fas fa-gamepad"></i> {{#if gmPlaysAll}}{{localize "NOEL.Race.GmPlayOn"}}{{else}}{{localize "NOEL.Race.GmPlayOff"}}{{/if}}</button>
+    {{#if isRunning}}
+    {{#if practice}}
+    <button type="button" data-action="finish"><i class="fas fa-stop"></i> {{localize "NOEL.Race.PracticeEnd"}}</button>
+    {{else}}
+    <button type="button" data-action="finish" title="{{localize "NOEL.Race.FinishHint"}}"><i class="fas fa-forward-fast"></i> {{localize "NOEL.Race.FinishButton"}}</button>
+    {{/if}}
+    {{/if}}
+    {{#unless isLobby}}<button type="button" data-action="reset"><i class="fas fa-rotate-left"></i> {{localize "NOEL.Race.Reset"}}</button>{{/unless}}
+  </footer>
+  {{/if}}
+</div>

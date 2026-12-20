@@ -1,0 +1,413 @@
+/* Opération Noël, bordel ! — rouge sapin, vert houx, or guirlande. */
+.operation-noel {
+  --noel-red: #b3261e;
+  --noel-green: #1f6b3a;
+  --noel-gold: #d4a017;
+  --noel-blue: #1d4f91;
+  --noel-ink: #2b1d14;
+  --noel-paper: #fbf6ec;
+  --noel-muted: #7a6a5c;
+}
+
+.operation-noel .noel-muted { color: var(--noel-muted); font-size: 0.85em; }
+.operation-noel .noel-center { text-align: center; }
+.operation-noel .is-hidden { display: none; }
+.operation-noel .noel-label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--noel-muted); }
+
+/* Fiches : un formulaire papier, champs clairs, boutons discrets. */
+.operation-noel.noel-sheet {
+  color-scheme: light;
+  --color-text-primary: var(--noel-ink);
+  --input-background-color: rgba(255, 255, 255, 0.65);
+  --input-text-color: var(--noel-ink);
+  --input-border-color: #e2d6c3;
+  --input-placeholder-color: #b9a994;
+  --input-focus-outline-color: var(--noel-gold);
+  --input-box-shadow: none;
+  --button-background-color: #f4ecdd;
+  --button-text-color: #5b4a3c;
+  --button-border-color: #e2d6c3;
+  --button-hover-background-color: #efe2c8;
+  --button-hover-text-color: var(--noel-red);
+  --button-hover-border-color: #d9c39c;
+  --button-focus-outline-color: var(--noel-gold);
+}
+.noel-sheet .window-content { background: var(--noel-paper); color: var(--noel-ink); padding: 0.75rem 1rem; }
+.noel-sheet .noel-sheet-body { display: flex; flex-direction: column; gap: 0.75rem; }
+.noel-sheet textarea { width: 100%; min-height: 3.2em; resize: vertical; font-family: var(--font-body, var(--font-primary)); font-size: 0.95em; line-height: 1.35; }
+.noel-sheet button { font-weight: normal; }
+
+.noel-sheet .noel-header { display: flex; gap: 0.75rem; align-items: center; padding-bottom: 0.6rem; border-bottom: 1px solid #e2d6c3; }
+.noel-sheet .noel-header img { width: 64px; height: 64px; object-fit: cover; border: 1px solid #e2d6c3; border-radius: 50%; background: white; cursor: pointer; }
+.noel-sheet .noel-identity { flex: 1; display: flex; flex-direction: column; }
+.noel-sheet .noel-identity input { background: transparent; border-color: transparent; padding-left: 0.25rem; }
+.noel-sheet .noel-identity input:hover, .noel-sheet .noel-identity input:focus { border-color: #e2d6c3; background: rgba(255, 255, 255, 0.5); }
+.noel-sheet .noel-name { font-size: 1.45em; height: auto; font-weight: bold; color: var(--noel-red); }
+.noel-sheet .noel-identity input[name="system.role"] { font-style: italic; color: var(--noel-muted); }
+.noel-sheet .noel-panache { text-align: center; }
+.noel-sheet .noel-panache-row, .noel-console .noel-panache-row { display: flex; align-items: center; gap: 0.3rem; }
+.noel-sheet .noel-panache-row button { flex: 0 0 auto; width: 1.7rem; height: 1.7rem; padding: 0; border-radius: 50%; font-size: 0.75em; }
+.noel-console .noel-roster button { flex: 0 0 auto; width: auto; min-width: 1.8rem; line-height: 1.4rem; padding: 0 0.35rem; }
+.operation-noel .noel-panache-value { font-size: 1.5em; font-weight: bold; color: #b7862a; min-width: 1.6rem; text-align: center; }
+
+.noel-sheet .noel-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.noel-sheet .noel-stat { display: flex; flex-direction: column; align-items: stretch; border: 1px solid #e2d6c3; border-radius: 8px; background: rgba(255, 255, 255, 0.45); overflow: hidden; }
+.noel-sheet .noel-stat .noel-roll { border: none; border-radius: 0; background: transparent; color: var(--noel-green); font-weight: bold; }
+.noel-sheet .noel-stat .noel-roll:hover { background: rgba(31, 107, 58, 0.08); color: var(--noel-green); }
+.noel-sheet .noel-stat input { text-align: center; font-size: 1.5em; height: 2.2rem; background: transparent; border: none; font-weight: bold; }
+.noel-sheet fieldset { border: 1px solid #e2d6c3; border-radius: 8px; margin: 0; padding: 0.4rem 0.6rem 0.6rem; }
+.noel-sheet legend { color: var(--noel-red); font-weight: bold; font-size: 0.9em; padding: 0 0.3rem; }
+.noel-sheet .noel-secret { border-style: dashed; }
+.noel-sheet .noel-checkbox { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.9em; }
+.noel-sheet .noel-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.noel-sheet .noel-items li { display: flex; align-items: center; gap: 0.4rem; }
+.noel-sheet .noel-items img { width: 32px; height: 32px; border: none; }
+.noel-sheet .noel-items button { flex: 0 0 auto; width: auto; }
+.noel-sheet .noel-item-text { flex: 1; display: flex; flex-direction: column; font-size: 0.9em; }
+.noel-sheet .noel-npc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.noel-sheet .noel-npc-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+.noel-sheet .noel-npc-stat:first-child { grid-column: 1 / -1; }
+.noel-sheet .noel-npc-quick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.noel-sheet .noel-npc-quick button { flex: 1 1 auto; width: auto; white-space: nowrap; background: var(--noel-red); color: #fff; border: none; }
+.noel-sheet .noel-npc-stat input[type="number"] { width: 3.5rem; text-align: center; }
+.noel-sheet .noel-npc-stat .noel-panache-row button { width: auto; min-width: 2rem; border-radius: 4px; }
+.noel-sheet .noel-description { flex: 1; min-height: 12rem; }
+.noel-sheet .noel-description prose-mirror { min-height: 10rem; }
+
+/* Fiche d'objet */
+.noel-sheet .noel-item-fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.6rem; align-items: end; }
+.noel-sheet .noel-field { display: flex; flex-direction: column; gap: 0.2rem; }
+.noel-sheet .noel-field input[type="number"] { text-align: center; }
+.noel-sheet .noel-field .noel-panache-row button { width: 2rem; height: auto; border-radius: 4px; }
+
+/* Cartes de chat */
+.noel-card .noel-card-title { font-weight: bold; color: var(--noel-red, #b3261e); margin-bottom: 0.3rem; display: flex; gap: 0.35rem; align-items: center; }
+.noel-card .noel-tag { font-size: 0.75em; background: #d4a017; color: #2b1d14; border-radius: 3px; padding: 0 0.3rem; font-weight: normal; }
+.noel-card .noel-outcome { text-align: center; font-weight: bold; font-size: 1.15em; padding: 0.3rem; margin-top: 0.3rem; border-radius: 4px; color: white; }
+.noel-test.is-catastrophe .noel-outcome { background: #7f1d1d; }
+.noel-test.is-complication .noel-outcome { background: #b45309; }
+.noel-test.is-success .noel-outcome { background: #1f6b3a; }
+.noel-test.is-spectacular .noel-outcome { background: linear-gradient(90deg, #d4a017, #b3261e, #1f6b3a); }
+.noel-card .noel-versus { text-align: center; font-style: italic; margin-top: 0.25rem; }
+.noel-card .noel-versus.is-hit { color: #1f6b3a; }
+.noel-card .noel-versus.is-miss { color: #7f1d1d; }
+.noel-card .noel-card-buttons { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.35rem; }
+.noel-card .noel-card-buttons:empty { display: none; }
+.noel-event .noel-event-body p { margin: 0.2rem 0; }
+
+/* Console du MJ */
+.noel-console .noel-console-body { display: flex; flex-direction: column; gap: 0.6rem; }
+.noel-console .noel-block { border: 1px solid var(--color-border, #999); border-radius: 6px; padding: 0.5rem; }
+.noel-console h3 { margin: 0 0 0.4rem; border: none; font-size: 1.05em; }
+.noel-console .noel-clock { border-left: 6px solid var(--noel-green); }
+.noel-console .noel-clock[data-scene-status="warning"] { border-left-color: #d97706; }
+.noel-console .noel-clock[data-scene-status="late"] { border-left-color: var(--noel-red); animation: noel-blink 1.2s ease-in-out infinite alternate; }
+@keyframes noel-blink { from { background: transparent; } to { background: rgba(179, 38, 30, 0.12); } }
+.noel-console .noel-clock-row, .noel-console .noel-scene-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.noel-console .noel-big { font-size: 1.8em; font-family: monospace; font-weight: bold; }
+.noel-console .noel-clock-buttons, .noel-console .noel-button-row { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.noel-console .noel-clock-buttons button, .noel-console .noel-scene-row button, .noel-console .noel-button-row button { flex: 1 1 auto; width: auto; }
+.noel-console .noel-scene-row { margin-top: 0.5rem; }
+.noel-console .noel-scene-row > button { flex: 0 0 2.2rem; }
+.noel-console .noel-scene-title { flex: 1; display: flex; flex-direction: column; align-items: center; font-family: monospace; }
+.noel-console .noel-scene-title strong { font-family: var(--font-primary); font-size: 1.15em; }
+.noel-console .noel-delay { color: var(--noel-red); font-weight: bold; }
+.noel-console .noel-rule { margin: 0.35rem 0; font-style: italic; }
+.noel-console .noel-planning { margin: 0; padding-left: 1.3rem; font-size: 0.9em; }
+.noel-console .noel-planning li a { cursor: pointer; }
+.noel-console .noel-planning li span { float: right; color: var(--noel-muted); font-family: monospace; }
+.noel-console .noel-planning li.is-current { font-weight: bold; color: var(--noel-red); }
+.noel-console .noel-fragment.is-rouge.is-found { background: var(--noel-red); color: white; }
+.noel-console .noel-fragment.is-bleu.is-found { background: var(--noel-blue); color: white; }
+.noel-console .noel-fragment.is-vert.is-found { background: var(--noel-green); color: white; }
+.noel-console .is-active { box-shadow: inset 0 0 0 2px var(--noel-gold); }
+.noel-console .noel-roster { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.noel-console .noel-roster li { display: flex; align-items: center; gap: 0.4rem; }
+.noel-console .noel-roster img { width: 28px; height: 28px; border: none; }
+.noel-console .noel-roster a { flex: 1; cursor: pointer; }
+.noel-console .noel-companions { list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.85em; color: var(--noel-muted); }
+.noel-console .noel-companions li.is-active { color: var(--noel-green); }
+
+/* Terminal du Pôle Nord : écran cathodique de 1997. */
+.noel-terminal .window-content { padding: 0; background: #0f3d24; overflow: hidden; }
+
+/* Écran de connexion. */
+.noel-terminal .noel-login { display: flex; align-items: center; justify-content: center; height: 100%; background: radial-gradient(circle at 50% 30%, #1f6b3a, #0b2616 75%); }
+.noel-terminal .noel-login-card { width: 300px; padding: 1.4rem; text-align: center; color: #fff; background: rgba(0, 0, 0, 0.35); border: 2px solid var(--noel-gold); border-radius: 10px; }
+.noel-terminal .noel-login-logo { font-size: 2.4rem; color: var(--noel-gold); }
+.noel-terminal .noel-login-card h2 { margin: 0.4rem 0; border: none; color: #fff; font-family: "Courier New", monospace; letter-spacing: 0.2em; }
+.noel-terminal .noel-login-user { opacity: 0.85; }
+.noel-terminal .noel-login-field { display: flex; gap: 0.3rem; }
+.noel-terminal .noel-login-field input { flex: 1; background: #fff; color: var(--noel-ink); }
+.noel-terminal .noel-login-field button { flex: 0 0 2.4rem; background: var(--noel-red); color: #fff; border: none; }
+.noel-terminal .noel-login-error { margin-top: 0.8rem; padding: 0.4rem; color: #ffd7d3; background: rgba(179, 38, 30, 0.45); border-radius: 6px; font-size: 0.85em; }
+.noel-terminal .noel-login-error p { margin: 0.1rem 0; }
+
+/* Explorateur : barre d'outils, lieux à gauche, icônes au centre. */
+.noel-terminal .noel-desktop { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--noel-paper); color: var(--noel-ink); }
+.noel-terminal .noel-toolbar { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; background: linear-gradient(#c9372c, var(--noel-red)); color: #fff; }
+.noel-terminal .noel-toolbar button { flex: 0 0 auto; width: auto; padding: 0 0.6rem; color: #fff; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.35); }
+.noel-terminal .noel-address { flex: 0 0 13rem; display: flex; align-items: center; gap: 0.3rem; padding: 0 0.4rem; background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
+.noel-terminal .noel-address input { flex: 1; height: 1.8rem; border: none; background: transparent; color: #fff; font-family: "Courier New", monospace; }
+.noel-terminal .noel-address input::placeholder { color: rgba(255, 255, 255, 0.55); }
+.noel-terminal .noel-address input:focus { outline: none; box-shadow: none; }
+.noel-terminal .noel-toolbar button:disabled { opacity: 0.4; }
+.noel-terminal .noel-crumbs { flex: 1; display: flex; flex-wrap: wrap; padding: 0.2rem 0.5rem; background: rgba(0, 0, 0, 0.2); border-radius: 4px; font-family: "Courier New", monospace; }
+.noel-terminal .noel-crumbs a { color: #fff; }
+.noel-terminal .noel-crumbs a + a::before { content: "›"; margin: 0 0.4rem; opacity: 0.6; }
+.noel-terminal .noel-crumbs a.is-current { font-weight: bold; text-decoration: underline; }
+.noel-terminal .noel-explorer { flex: 1; display: flex; min-height: 0; }
+.noel-terminal .noel-places { flex: 0 0 190px; padding: 0.5rem; overflow-y: auto; background: #e9f2ea; border-right: 1px solid #c8dccb; }
+.noel-terminal .noel-places-title { margin: 0 0 0.4rem; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--noel-muted); }
+.noel-terminal .noel-place { display: block; padding: 0.35rem 0.5rem; border-radius: 4px; color: var(--noel-ink); }
+.noel-terminal .noel-place i { width: 1.1rem; text-align: center; }
+.noel-terminal .noel-place:hover { background: #d4e6d7; text-shadow: none; }
+.noel-terminal .noel-place.is-current { background: var(--noel-green); color: #fff; }
+.noel-terminal .noel-place.is-visited i { color: var(--noel-green); }
+.noel-terminal .noel-place.is-unknown { color: var(--noel-muted); }
+.noel-terminal .noel-place.is-locked { color: var(--noel-red); }
+.noel-terminal .noel-files { flex: 1; padding: 0.6rem 1rem; overflow-y: auto; }
+.noel-terminal .noel-files h3 { margin: 0; border: none; color: var(--noel-green); }
+.noel-terminal .noel-files-description { margin: 0.2rem 0 0.8rem; font-style: italic; color: var(--noel-muted); }
+.noel-terminal .noel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.5rem; }
+.noel-terminal .noel-icon { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; height: auto; padding: 0.6rem 0.3rem; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--noel-ink); }
+.noel-terminal .noel-icon:hover { background: #fff3d6; border-color: var(--noel-gold); }
+.noel-terminal .noel-icon i { font-size: 2.2rem; }
+.noel-terminal .noel-icon span { font-size: 0.85em; word-break: break-all; text-align: center; }
+.noel-terminal .noel-icon.is-folder i { color: var(--noel-gold); }
+.noel-terminal .noel-icon.is-text i { color: var(--noel-blue); }
+.noel-terminal .noel-icon.is-image i { color: var(--noel-green); }
+.noel-terminal .noel-icon.is-locked i { color: var(--noel-red); }
+.noel-terminal .noel-icon.is-masked { opacity: 0.55; border-style: dashed; border-color: var(--noel-muted); }
+.noel-terminal .noel-notice { padding: 0.4rem 0.8rem; background: #fff3d6; border-top: 2px solid var(--noel-gold); font-family: "Courier New", monospace; }
+.noel-terminal .noel-notice p { margin: 0.1rem 0; }
+
+/* Visionneuse : un fichier ouvert par-dessus l'explorateur. */
+.noel-terminal .noel-viewer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1.2rem; background: rgba(11, 38, 22, 0.55); }
+.noel-terminal .noel-viewer-window { display: flex; flex-direction: column; max-width: 100%; max-height: 100%; min-width: 60%; background: #fff; border: 2px solid var(--noel-green); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); overflow: hidden; }
+.noel-terminal .noel-viewer-window header { display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.6rem; background: var(--noel-green); color: #fff; font-family: "Courier New", monospace; }
+.noel-terminal .noel-viewer-window header button { flex: 0 0 auto; width: auto; background: transparent; border: none; color: #fff; }
+.noel-terminal .noel-viewer-window pre { margin: 0; padding: 0.8rem 1rem; overflow: auto; white-space: pre-wrap; font-family: "Courier New", monospace; color: var(--noel-ink); background: var(--noel-paper); }
+.noel-terminal .noel-viewer-window figure { margin: 0; padding: 0.6rem; overflow: auto; text-align: center; color: var(--noel-ink); background: var(--noel-paper); }
+.noel-terminal .noel-viewer-window img { max-width: 100%; max-height: 340px; border: none; }
+.noel-terminal .noel-viewer-window figcaption { margin-top: 0.4rem; font-size: 0.9em; color: var(--noel-ink); }
+.noel-terminal .noel-viewer-window figcaption strong { color: var(--noel-green); }
+
+/* Points de vie et combat */
+.noel-sheet .noel-health { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.5rem 0.6rem; border: 1px solid #e2d6c3; border-radius: 8px; }
+.noel-sheet .noel-health.is-ko { border-color: var(--noel-red); background: rgba(179, 38, 30, 0.06); }
+.noel-sheet .noel-pv-box { display: flex; align-items: center; gap: 0.5rem; }
+.noel-sheet .noel-pv-box input[type="number"] { width: 2.8rem; text-align: center; font-size: 1.1em; font-weight: bold; }
+.noel-sheet .noel-combat-buttons { flex: 1; display: flex; gap: 0.3rem; }
+.noel-sheet .noel-combat-buttons button { flex: 1 1 auto; width: auto; white-space: nowrap; font-size: 0.9em; }
+.noel-sheet .noel-combat-buttons .is-active { background: rgba(29, 79, 145, 0.12); border-color: var(--noel-blue); color: var(--noel-blue); }
+.noel-sheet .noel-ko-banner { flex-basis: 100%; margin: 0; color: var(--noel-red); font-size: 0.9em; }
+.noel-attack.is-hit .noel-outcome { background: #1f6b3a; }
+.noel-attack.is-miss .noel-outcome { background: #7f1d1d; }
+.noel-card .noel-threshold { font-weight: normal; font-size: 0.85em; opacity: 0.85; }
+.noel-console .noel-pv { font-family: monospace; min-width: 3rem; text-align: right; }
+.noel-console .noel-pv.is-ko { color: var(--noel-red); font-weight: bold; }
+.noel-sheet a[data-action="guide"] { color: var(--noel-green); cursor: pointer; }
+.noel-console .noel-subtitle { margin: 0.6rem 0 0.3rem; font-size: 0.95em; border: none; }
+.noel-console .noel-discoveries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9em; }
+.noel-console .noel-discoveries li { display: flex; align-items: center; gap: 0.4rem; color: var(--noel-muted); }
+.noel-console .noel-discoveries li.is-found { color: inherit; }
+.noel-console .noel-discoveries li span { flex: 1; }
+.noel-console .noel-discoveries code { font-size: 0.8em; opacity: 0.7; }
+.noel-console .noel-discoveries button { flex: 0 0 auto; width: auto; line-height: 1.3rem; padding: 0 0.4rem; }
+
+/* ApplicationV2 coupe le contenu qui dépasse : fiches et console défilent. */
+.operation-noel.noel-sheet .window-content,
+.operation-noel.noel-console .window-content { overflow-y: auto; }
+
+/* Course de traîneau en direct */
+.noel-race .window-content { overflow-y: auto; padding: 0.6rem 0.8rem; background: var(--noel-paper); color: var(--noel-ink); }
+.noel-race .noel-race-body { display: flex; flex-direction: column; gap: 0.6rem; }
+.noel-race .is-bad { color: var(--noel-red); font-weight: bold; }
+.noel-race kbd { padding: 0 0.3rem; border: 1px solid #cdbfa8; border-radius: 4px; background: #fff; font-size: 0.8em; font-weight: normal; }
+.noel-race .noel-roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; margin-bottom: 0.6rem; }
+.noel-race .noel-role { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.5rem; border: 1px solid #e2d6c3; border-radius: 8px; background: #fff; }
+.noel-race .noel-role span { font-weight: bold; color: var(--noel-green); }
+.noel-race .noel-role small { color: var(--noel-muted); }
+.noel-race .noel-role small { flex: 1; }
+.noel-race .noel-role select { width: 100%; }
+.noel-race .noel-role kbd { display: block; min-height: 1.8em; padding: 0.2rem 0.4rem; text-align: center; white-space: normal; font-family: inherit; }
+.noel-race .noel-race-start { font-size: 1.2em; background: var(--noel-green); color: #fff; }
+.noel-race .noel-live-header { display: flex; align-items: center; gap: 0.8rem; font-weight: bold; }
+.noel-race .noel-progress { position: relative; flex: 1; height: 1.4rem; border-radius: 0.7rem; background: #e8dcc8; overflow: hidden; }
+.noel-race .noel-progress-bar { position: absolute; inset: 0 auto 0 0; background: var(--noel-green); transition: width 0.1s linear; }
+.noel-race .noel-progress span { position: relative; display: block; text-align: center; line-height: 1.4rem; color: #fff; text-shadow: 0 0 3px #000; }
+.noel-race .noel-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.6rem; }
+.noel-race .noel-panel { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem; border: 2px solid var(--noel-green); border-radius: 10px; background: #fff; }
+.noel-race .noel-panel h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0; border: none; color: var(--noel-green); }
+.noel-race .noel-panel h3 kbd { margin-left: auto; }
+.noel-race .noel-status { margin: 0; }
+.noel-race .noel-gauge-label { margin: 0; font-size: 0.85em; color: var(--noel-muted); }
+
+/* La piste : trois couloirs, le traîneau en bas, les obstacles qui descendent. */
+.noel-race .noel-road { position: relative; display: flex; height: 320px; border-radius: 8px; background: linear-gradient(#dfe9f3, #f7fbff); overflow: hidden; }
+.noel-race .noel-lane { flex: 1; border-right: 2px dashed #b9c8d8; }
+.noel-race .noel-lane:last-of-type { border-right: none; }
+.noel-race .noel-obstacles { position: absolute; inset: 0; }
+.noel-race .noel-obstacle-token { position: absolute; display: flex; justify-content: center; width: 33.333%; font-size: 1.8rem; color: var(--noel-green); transition: top 0.1s linear; }
+.noel-race .noel-obstacle-token .fa-file-invoice, .noel-race .noel-obstacle-token .fa-triangle-exclamation { color: var(--noel-red); }
+.noel-race .noel-obstacle-token .fa-snowman { color: var(--noel-blue); }
+.noel-race .noel-sleigh { position: absolute; bottom: 4%; display: flex; justify-content: center; width: 33.333%; font-size: 2.2rem; color: var(--noel-red); transition: left 0.12s ease-out; z-index: 2; }
+.noel-race .noel-road.is-fog .noel-lane { border-color: transparent; }
+.noel-race .noel-fog { position: absolute; inset: 0 0 25% 0; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; font-style: italic; color: #6f7f90; background: linear-gradient(#e9eef3 70%, rgba(233, 238, 243, 0)); }
+.noel-race .noel-crash { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; color: var(--noel-red); opacity: 0; pointer-events: none; z-index: 3; }
+.noel-race .noel-road.is-crashing { animation: noel-shake 0.5s; }
+.noel-race .noel-road.is-crashing .noel-crash { animation: noel-flash 0.8s; }
+@keyframes noel-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+@keyframes noel-flash { 0% { opacity: 1; background: rgba(179, 38, 30, 0.25); } 100% { opacity: 0; } }
+
+/* Mécanicien : vitesse et température. */
+.noel-race .noel-speed { display: flex; gap: 4px; }
+.noel-race .noel-speed span { flex: 1; height: 1.6rem; border-radius: 4px; background: #e8dcc8; }
+.noel-race .noel-speed span.is-on { background: var(--noel-green); }
+.noel-race .noel-heat { height: 1.2rem; border-radius: 0.6rem; background: linear-gradient(90deg, #e8dcc8 75%, #f3c9c6 75%); overflow: hidden; }
+.noel-race .noel-heat-bar { height: 100%; background: var(--noel-gold); transition: width 0.1s linear; }
+.noel-race .noel-heat-bar.is-hot { background: var(--noel-red); }
+
+/* Dresseur, gardien, radio : une alerte en gros et un compte à rebours. */
+.noel-race .noel-countdown { height: 0.5rem; border-radius: 0.25rem; background: #efe6d6; overflow: hidden; }
+.noel-race .noel-countdown div { height: 100%; width: 0; background: var(--noel-red); transition: width 0.1s linear; }
+
+/* Navigateur : la boussole festive, zone verte au centre. */
+.noel-race .noel-compass { position: relative; height: 3rem; border-radius: 8px; background: #f3c9c6; overflow: hidden; }
+.noel-race .noel-compass-zone { position: absolute; inset: 0 25%; background: #cfe6d6; }
+.noel-race .noel-compass-needle { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: var(--noel-green); transition: left 0.1s linear; }
+.noel-race .noel-compass-needle.is-off { background: var(--noel-red); }
+
+/* Le code de vol, sur l'écran d'un seul poste. */
+.noel-race .noel-code { display: none; margin: 0; padding: 0.4rem; border-radius: 6px; text-align: center; font-weight: bold; background: var(--noel-gold); color: var(--noel-ink); }
+.noel-race .noel-code.is-visible { display: block; }
+.noel-race .noel-overview { margin: 0; padding-left: 1.1rem; }
+
+.noel-race .noel-race-finished { padding: 1rem; text-align: center; border-radius: 8px; background: var(--noel-green); color: #fff; }
+.noel-race .noel-race-finished i { font-size: 2rem; color: var(--noel-gold); }
+.noel-race .noel-race-finished h3 { margin: 0.3rem 0; border: none; color: #fff; }
+.noel-race .noel-race-gm { display: flex; justify-content: flex-end; gap: 0.4rem; }
+.noel-race .noel-race-gm button { flex: 0 0 auto; width: auto; }
+.noel-race .noel-race-gm button.is-active { background: var(--noel-green); color: #fff; }
+
+/* Entraînement : consignes par poste et gestes réussis. */
+.noel-race .noel-race-launch { display: flex; align-items: stretch; gap: 0.5rem; }
+.noel-race .noel-race-launch button { flex: 1; height: 2.6rem; margin: 0; font-size: 1.15em; }
+.noel-race .noel-race-launch .noel-race-practice { border: 2px solid var(--noel-green); background: #fff; color: var(--noel-green); }
+.noel-race .noel-practice-banner { margin: 0.4rem 0; padding: 0.5rem 0.75rem; border-radius: 6px; background: #fff4d6; color: var(--noel-ink); font-weight: bold; }
+.noel-race .noel-tutorial { margin: 0.2rem 0 0.4rem; padding: 0.4rem 0.6rem; border-left: 4px solid var(--noel-green); background: #f1f6ef; color: var(--noel-ink); }
+.noel-race .noel-learned { margin: 0 0 0.4rem; font-style: italic; color: var(--noel-muted); }
+.noel-race .noel-learned.is-done, .noel-race .noel-learned-list .is-done { color: var(--noel-green); font-weight: bold; font-style: normal; }
+.noel-race .noel-learned-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0 0.5rem; padding: 0; list-style: none; color: var(--noel-muted); }
+
+/* Le pilote ne voit rien : écran noir, seuls les chocs le secouent. */
+.noel-race .noel-road.noel-blind { align-items: center; justify-content: center; background: #0d1117; color: #8b949e; font-style: italic; text-align: center; padding: 1rem; }
+.noel-race .noel-road.noel-blind p { margin: 0; font-size: 1.1rem; }
+
+/* Vue d'ensemble du MJ : la piste à gauche, l'état des postes à droite, sans défilement. */
+.noel-race .noel-panel h3 { font-size: 1.25rem; }
+.noel-race .noel-panel.is-overview { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(220px, 42%) 1fr; grid-auto-rows: min-content; gap: 0.4rem 0.9rem; }
+.noel-race .noel-panel.is-overview > h3 { grid-column: 1 / -1; }
+.noel-race .noel-panel.is-overview > .noel-road { grid-column: 1; grid-row: 2 / span 6; height: 300px; }
+.noel-race .noel-panel.is-overview > :not(h3):not(.noel-road) { grid-column: 2; }
+.noel-race .noel-overview { padding: 0; list-style: none; }
+.noel-race .noel-overview li { padding: 0.3rem 0.4rem; border-bottom: 1px solid #e6dfcf; }
+.noel-race .noel-overview li:last-child { border-bottom: none; }
+.noel-race .noel-overview strong { display: block; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.03em; color: var(--noel-green); }
+.noel-race .noel-practice-banner { font-size: 0.9em; font-weight: normal; }
+
+/* Les trois étapes : un décor de fond par étape (assets/race/*.jpg), une annonce à chaque passage. */
+.noel-race .noel-race-body.is-running { position: relative; padding: 0.5rem; border-radius: 8px; background-color: #dfe9f3; background-position: center; background-size: cover; transition: background-image 0.6s; }
+.noel-race .noel-race-body[data-stage="atelier"] { background-image: url("../assets/race/atelier.jpg"); }
+.noel-race .noel-race-body[data-stage="foret"] { background-image: url("../assets/race/foret.jpg"); }
+.noel-race .noel-race-body[data-stage="tempete"] { background-image: url("../assets/race/tempete.jpg"); }
+.noel-race .noel-race-body.is-running .noel-panel { background: rgba(255, 255, 255, 0.9); }
+.noel-race .noel-race-body.is-running .noel-live-header,
+.noel-race .noel-race-body.is-running .noel-stage-label { padding: 0.3rem 0.6rem; border-radius: 6px; background: rgba(250, 246, 238, 0.92); }
+.noel-race .noel-race-body[data-stage] .noel-road:not(.noel-blind) { background: linear-gradient(rgba(247, 251, 255, 0.62), rgba(247, 251, 255, 0.62)), var(--noel-stage-image, none) center / cover, linear-gradient(#dfe9f3, #f7fbff); }
+.noel-race .noel-race-body[data-stage="atelier"] .noel-road { --noel-stage-image: url("../assets/race/atelier.jpg"); }
+.noel-race .noel-race-body[data-stage="foret"] .noel-road { --noel-stage-image: url("../assets/race/foret.jpg"); }
+.noel-race .noel-race-body[data-stage="tempete"] .noel-road { --noel-stage-image: url("../assets/race/tempete.jpg"); }
+.noel-race .noel-stage-label { display: inline-block; margin: 0.4rem 0; font-weight: bold; color: var(--noel-green); }
+.noel-race .noel-stage-banner { display: none; position: absolute; top: 30%; left: 50%; z-index: 10; transform: translateX(-50%); width: min(90%, 520px); padding: 1rem 1.4rem; border: 3px solid var(--noel-gold); border-radius: 12px; text-align: center; background: rgba(31, 58, 40, 0.94); color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.noel-race .noel-stage-banner.is-visible { display: flex; flex-direction: column; gap: 0.3rem; animation: noel-stage-in 0.35s ease-out; }
+.noel-race .noel-stage-banner strong { font-size: 1.5rem; }
+@keyframes noel-stage-in { from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* Le traîneau, vu de dos (assets/race/traineau.png). */
+.noel-race .noel-sleigh-sprite { display: block; width: 72px; height: 72px; background: url("../assets/race/traineau.png") center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
+
+/* Les obstacles (assets/race/obstacle-*.png). */
+.noel-race .noel-obstacle-sprite { display: block; width: 58px; height: 58px; background: center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); }
+.noel-race .noel-obstacle-sprite.is-sapin { background-image: url("../assets/race/obstacle-sapin.png"); }
+.noel-race .noel-obstacle-sprite.is-bonhomme { background-image: url("../assets/race/obstacle-bonhomme.png"); }
+.noel-race .noel-obstacle-sprite.is-inspecteur { background-image: url("../assets/race/obstacle-inspecteur.png"); }
+.noel-race .noel-obstacle-sprite.is-travaux { background-image: url("../assets/race/obstacle-travaux.png"); }
+
+/* Les écrans illustrés des postes (assets/race/*.png) : l'image en haut, l'action dans un bandeau dessous. */
+.noel-race .noel-panel h3 { flex-wrap: wrap; }
+.noel-race .noel-panel h3 kbd { white-space: nowrap; font-family: inherit; font-size: 0.8rem; padding: 0.1rem 0.4rem; }
+.noel-race .noel-scene { position: relative; height: 180px; border-radius: 8px; background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.95), rgba(233, 241, 248, 0.7)); overflow: hidden; }
+.noel-race .noel-sprite { position: absolute; inset: 5% 10%; background: center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)); transition: filter 0.3s; }
+.noel-race .noel-callout { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 3.6rem; padding: 0.3rem 0.8rem; border: 2px dashed #e2d6c3; border-radius: 8px; background: rgba(255, 255, 255, 0.85); }
+.noel-race .noel-callout:empty::before { content: attr(data-idle); width: 100%; text-align: center; font-style: italic; color: var(--noel-muted); }
+.noel-race .noel-callout:not(:empty) { border: 2px solid var(--noel-red); background: #fff4f1; animation: noel-pop 0.25s ease-out; }
+.noel-race .noel-callout span { display: flex; flex-direction: column; font-weight: bold; line-height: 1.2; color: var(--noel-ink); }
+.noel-race .noel-callout small { font-weight: normal; color: var(--noel-muted); }
+.noel-race .noel-callout strong { flex: 0 0 auto; font-size: 2.2rem; line-height: 1; white-space: nowrap; color: var(--noel-red); }
+@keyframes noel-pop { from { transform: scale(0.92); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+@keyframes noel-shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px); } 75% { transform: translate(2px, -1px); } }
+@keyframes noel-wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes noel-wobble-left { 0%, 100% { transform: scaleX(-1) rotate(-4deg); } 50% { transform: scaleX(-1) rotate(4deg); } }
+@keyframes noel-blink { 0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 170, 0, 0.4)); } 50% { filter: drop-shadow(0 0 18px rgba(255, 170, 0, 1)); } }
+@keyframes noel-smoke { from { transform: translateY(0) scale(0.6); opacity: 0.8; } to { transform: translateY(-70px) scale(1.6); opacity: 0; } }
+
+/* Pilote : les rênes en bas de l'écran noir, penchées vers le couloir. */
+.noel-race .noel-road.noel-blind { flex-direction: column; justify-content: flex-start; padding-top: 15%; }
+.noel-race .noel-reins { position: absolute; left: 10%; right: 10%; bottom: 0; height: 45%; background: url("../assets/race/pilote-renes.png") bottom center / contain no-repeat; transform: translateX(calc(var(--noel-lane, 0) * 10%)) rotate(calc(var(--noel-lane, 0) * 8deg)); transform-origin: bottom center; transition: transform 0.2s ease-out; }
+
+/* Mécanicien : le moteur tremble avec la vitesse, fume avec la chaleur, s'éteint quand il cale. */
+.noel-race .noel-moteur { background-image: url("../assets/race/moteur.png"); }
+.noel-race .noel-engine-scene[data-level="3"] .noel-moteur { animation: noel-shake 0.25s infinite; }
+.noel-race .noel-engine-scene[data-level="4"] .noel-moteur { animation: noel-shake 0.12s infinite; }
+.noel-race .noel-engine-scene.is-hot .noel-moteur { filter: drop-shadow(0 0 14px rgba(220, 40, 20, 0.9)); }
+.noel-race .noel-engine-scene.is-stalled .noel-moteur { animation: none; filter: grayscale(0.8) brightness(0.7); }
+.noel-race .noel-smoke { position: absolute; top: 8%; left: 50%; width: 0; height: 0; opacity: var(--noel-heat, 0); }
+.noel-race .noel-smoke span { position: absolute; left: -18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(120, 120, 120, 0.7); animation: noel-smoke 1.4s infinite ease-out; }
+.noel-race .noel-smoke span:nth-child(2) { animation-delay: 0.45s; left: -8px; }
+.noel-race .noel-smoke span:nth-child(3) { animation-delay: 0.9s; left: -26px; }
+.noel-race .noel-engine-scene.is-stalled .noel-smoke span { background: rgba(40, 40, 40, 0.85); }
+
+/* Dresseur : le renne s'agite pendant un caprice, et boude si la lettre est ratée. */
+.noel-race .noel-renne { background-image: url("../assets/race/renne-calme.png"); }
+.noel-race .noel-reindeer-scene.is-calling .noel-renne { animation: noel-wobble 0.4s infinite; }
+.noel-race .noel-reindeer-scene.is-sulking .noel-renne { background-image: url("../assets/race/renne-boude.png"); animation: none; }
+
+/* Gardien : la cargaison au centre, le cadeau qui glisse du côté à rattraper. */
+.noel-race .noel-cargaison { background-image: url("../assets/race/cargaison.png"); inset: 5% 28%; }
+.noel-race .noel-cadeau { display: none; inset: auto; top: 30%; width: 24%; height: 50%; background-image: url("../assets/race/cadeau-glisse.png"); }
+.noel-race .noel-cargo-scene[data-side="right"] .noel-cadeau { display: block; right: 3%; animation: noel-wobble 0.3s infinite; }
+.noel-race .noel-cargo-scene[data-side="left"] .noel-cadeau { display: block; left: 3%; animation: noel-wobble-left 0.3s infinite; }
+
+/* Navigateur : la boussole, l'aiguille qui tourne. */
+.noel-race .noel-compass-scene { display: flex; align-items: center; justify-content: center; }
+.noel-race .noel-compass-dial { position: relative; height: 96%; aspect-ratio: 1; background: url("../assets/race/boussole-cadran.png") center / contain no-repeat; transition: filter 0.3s; }
+.noel-race .noel-compass-dial.is-off { filter: drop-shadow(0 0 12px rgba(220, 40, 20, 0.9)); }
+.noel-race .noel-compass-hand { position: absolute; inset: 12%; background: url("../assets/race/boussole-aiguille.png") center / contain no-repeat; transform: rotate(var(--noel-needle, 0deg)); transition: transform 0.1s linear; }
+
+/* Radio : la tour de contrôle, centrée, clignote quand elle appelle. */
+.noel-race .noel-tour { background-image: url("../assets/race/tour-controle.png"); }
+.noel-race .noel-radio-scene.is-calling .noel-tour { animation: noel-blink 0.6s infinite; }
+.noel-race .noel-radio-scene.is-held .noel-tour { filter: grayscale(0.6); }
+
+/* Accès de secours dans l'onglet Acteurs : terminal, guide, console MJ. */
+.noel-directory-buttons { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.25rem 0; }
+.noel-directory-buttons button { flex: 1 1 auto; width: auto; font-size: 0.85em; }
+
+/* Le fond par défaut : sans scène active, Foundry masque le plateau et montre le Pôle Nord. */
+body.game.operation-noel-game { background: #0d1a2b url("../assets/background/pole-nord.jpg") center / cover no-repeat fixed; }
+
+/* La pause : la couronne, un peu plus grande que l'icône d'origine, et qui tourne lentement. */
+body.operation-noel-game #pause img { width: 140px; height: 140px; --fa-animation-duration: 12s; }
+body.operation-noel-game #pause { height: 220px; top: calc(50vh - 120px); }

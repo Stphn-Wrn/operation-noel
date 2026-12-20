@@ -1,0 +1,73 @@
+{
+  "id": "operation-noel",
+  "title": "Opération Noël, bordel !",
+  "description": "Un mini-système maison pour un one-shot humoristique de 4 heures : 1d20 + caractéristique, Panache, pré-tirés, console du MJ avec chrono de scène, indices et catastrophes, et terminal du Pôle Nord partagé avec les joueurs.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Courbette"
+    }
+  ],
+  "url": "https://github.com/Stphn-Wrn/operation-noel",
+  "manifest": "https://raw.githubusercontent.com/Stphn-Wrn/operation-noel/main/system.json",
+  "download": "https://github.com/Stphn-Wrn/operation-noel/releases/download/v0.1.0/operation-noel.zip",
+  "license": "MIT",
+  "socket": true,
+  "esmodules": [
+    "src/main.js"
+  ],
+  "styles": [
+    "styles/noel.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "recommends": [
+      {
+        "id": "dice-clock",
+        "type": "module",
+        "reason": "Un compte à rebours « Avant minuit » visible par toute la table."
+      },
+      {
+        "id": "synced-youtube-player",
+        "type": "module",
+        "reason": "La musique de Noël de la pause, en même temps chez tout le monde."
+      }
+    ]
+  },
+  "documentTypes": {
+    "Actor": {
+      "personnage": {},
+      "pnj": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    },
+    "Item": {
+      "objet": {}
+    }
+  },
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "pv",
+  "initiative": "1d20",
+  "background": "systems/operation-noel/assets/background/pole-nord.jpg"
+}

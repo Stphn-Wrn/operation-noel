@@ -1,0 +1,126 @@
+<div class="noel-console-body">
+  <section class="noel-block noel-clock" data-scene-status="{{clock.status}}">
+    <div class="noel-clock-row">
+      <div>
+        <span class="noel-label">{{localize "NOEL.Console.Session"}}</span>
+        <span class="noel-big" data-clock="session">{{clock.session}}</span>
+        <span class="noel-muted">/ {{sessionMinutes}} min</span>
+      </div>
+      <div class="noel-clock-buttons">
+        {{#if running}}
+        <button type="button" data-action="pause"><i class="fas fa-pause"></i> {{localize "NOEL.Console.Pause"}}</button>
+        {{else}}
+        <button type="button" data-action="start"><i class="fas fa-play"></i> {{localize "NOEL.Console.Start"}}</button>
+        {{/if}}
+        <button type="button" data-action="resetTimer" title="{{localize "NOEL.Console.ResetTimer"}}"><i class="fas fa-rotate-left"></i></button>
+      </div>
+    </div>
+    <div class="noel-scene-row">
+      <button type="button" data-action="scene" data-step="-1" {{disabled isFirst}}><i class="fas fa-backward-step"></i></button>
+      <div class="noel-scene-title">
+        <strong>{{current.title}}</strong>
+        <span><span data-clock="scene">{{clock.scene}}</span> · {{localize "NOEL.Console.Left"}} <span data-clock="remaining">{{clock.remaining}}</span></span>
+        <span class="noel-delay {{#unless clock.late}}is-hidden{{/unless}}" data-delay>{{localize "NOEL.Console.Late"}} <span data-clock="delay">{{clock.delay}}</span></span>
+      </div>
+      <button type="button" data-action="scene" data-step="1" {{disabled isLast}}><i class="fas fa-forward-step"></i></button>
+    </div>
+    <p class="noel-muted noel-rule">{{localize "NOEL.Console.GoldenRule"}}</p>
+    <ol class="noel-planning">
+      {{#each scenes}}
+      <li class="{{#if current}}is-current{{/if}}"><a data-action="scene" data-index="{{index}}">{{title}}</a><span>{{slot}}</span></li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="noel-block">
+    <h3><i class="fas fa-bolt"></i> {{localize "NOEL.Console.Chaos"}}</h3>
+    <div class="noel-button-row">
+      <button type="button" data-action="hint" {{disabled hints.exhausted}}><i class="fas fa-lightbulb"></i> {{localize "NOEL.Console.Hint"}} ({{hints.given}}/{{hints.total}})</button>
+      <button type="button" data-action="catastrophe"><i class="fas fa-bomb"></i> {{localize "NOEL.Console.Catastrophe"}}</button>
+      <button type="button" data-action="gift"><i class="fas fa-gift"></i> {{localize "NOEL.Console.Gift"}}</button>
+    </div>
+  </section>
+
+  <section class="noel-block">
+    <h3><i class="fas fa-key"></i> {{localize "NOEL.Console.Fragments"}}</h3>
+    <div class="noel-button-row">
+      {{#each fragments}}
+      <button type="button" class="noel-fragment is-{{id}} {{#if found}}is-found{{/if}}" data-action="fragment" data-fragment="{{id}}">
+        <i class="fas {{#if found}}fa-check{{else}}fa-key{{/if}}"></i> {{label}}
+      </button>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="noel-block">
+    <h3><i class="fas fa-users"></i> {{localize "NOEL.Console.Team"}}</h3>
+    {{#if characters.length}}
+    <ul class="noel-roster">
+      {{#each characters}}
+      <li>
+        <img src="{{img}}" alt="" />
+        <a data-action="sheet" data-actor-id="{{id}}">{{name}}</a>
+        <span class="noel-pv {{#if ko}}is-ko{{/if}}">{{#if ko}}KO{{else}}{{pv.value}}/{{pv.max}}{{/if}}</span>
+        {{#if guarded}}<i class="fas fa-shield-halved" title="{{localize "NOEL.Sheet.Guard"}}"></i>{{/if}}
+        {{#if powerUsed}}<i class="fas fa-wand-sparkles noel-muted" title="{{localize "NOEL.Sheet.PowerUsed"}}"></i>{{/if}}
+        <button type="button" data-action="panache" data-actor-id="{{id}}" data-amount="-1"><i class="fas fa-minus"></i></button>
+        <span class="noel-panache-value">{{panache}}</span>
+        <button type="button" data-action="panache" data-actor-id="{{id}}" data-amount="1" title="{{localize "NOEL.Console.PanacheGain"}}"><i class="fas fa-plus"></i></button>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="noel-muted">{{localize "NOEL.Console.NoCharacters"}}</p>
+    {{/if}}
+  </section>
+
+  <section class="noel-block">
+    <h3><i class="fas fa-terminal"></i> {{localize "NOEL.Terminal.Title"}}</h3>
+    <p class="noel-muted">
+      {{#if terminal.locked}}{{localize "NOEL.Console.TerminalLocked" attempts=terminal.attempts}}{{else}}{{localize "NOEL.Console.TerminalUnlocked" location=terminal.location visited=terminal.visited}}{{/if}}
+    </p>
+    <div class="noel-button-row">
+      <button type="button" data-action="showTerminal" class="{{#if terminal.shown}}is-active{{/if}}">
+        <i class="fas {{#if terminal.shown}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+        {{#if terminal.shown}}{{localize "NOEL.Console.HideTerminal"}}{{else}}{{localize "NOEL.Console.ShowTerminal"}}{{/if}}
+      </button>
+      <button type="button" data-action="openTerminal"><i class="fas fa-up-right-from-square"></i> {{localize "NOEL.Console.OpenTerminal"}}</button>
+      <button type="button" data-action="resetTerminal" title="{{localize "NOEL.Console.ResetTerminal"}}"><i class="fas fa-rotate-left"></i></button>
+    </div>
+    <h4 class="noel-subtitle">{{localize "NOEL.Console.Discoveries" found=imagesFound total=imagesTotal}}</h4>
+    <ul class="noel-discoveries">
+      {{#each images}}
+      <li class="{{#if found}}is-found{{/if}}">
+        <i class="fas {{#if found}}fa-image{{else}}fa-eye-slash{{/if}}"></i>
+        <span>{{title}}</span>
+        <code>{{path}}</code>
+        <button type="button" data-action="showImage" data-image-id="{{id}}" title="{{localize "NOEL.Console.ShowImage"}}"><i class="fas fa-share"></i></button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+
+  <section class="noel-block">
+    <h3><i class="fas fa-sleigh"></i> {{localize "NOEL.Race.Title"}}</h3>
+    <p class="noel-muted">{{race.statusLabel}}</p>
+    <div class="noel-button-row">
+      <button type="button" data-action="showRace" class="{{#if race.shown}}is-active{{/if}}">
+        <i class="fas {{#if race.shown}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+        {{#if race.shown}}{{localize "NOEL.Race.Hide"}}{{else}}{{localize "NOEL.Race.Show"}}{{/if}}
+      </button>
+      <button type="button" data-action="openRace"><i class="fas fa-up-right-from-square"></i> {{localize "NOEL.Race.Open"}}</button>
+    </div>
+  </section>
+
+  <section class="noel-block">
+    <h3><i class="fas fa-box-open"></i> {{localize "NOEL.Console.Content"}}</h3>
+    <button type="button" data-action="install"><i class="fas fa-download"></i> {{localize "NOEL.Console.Install"}}</button>
+    <ul class="noel-companions">
+      {{#each companions}}
+      <li class="{{#if active}}is-active{{/if}}">
+        <i class="fas {{#if active}}fa-circle-check{{else}}fa-circle-minus{{/if}}"></i> {{title}}
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+</div>

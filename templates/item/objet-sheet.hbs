@@ -1,0 +1,32 @@
+<section class="noel-sheet-body">
+  <header class="noel-header">
+    <img src="{{item.img}}" data-edit="img" data-action="editImage" alt="{{item.name}}" />
+    <div class="noel-identity">
+      <input class="noel-name" type="text" name="name" value="{{item.name}}" {{disabled (not editable)}} />
+    </div>
+  </header>
+
+  <div class="noel-item-fields">
+    <label class="noel-field">
+      <span class="noel-label">{{localize "NOEL.Item.Damage"}}</span>
+      <span class="noel-panache-row">
+        <input type="text" name="system.degats" value="{{system.degats}}" placeholder="—" {{disabled (not editable)}} />
+        {{#if system.degats}}<button type="button" data-action="roll" title="{{localize "NOEL.Sheet.Damage"}}"><i class="fas fa-dice"></i></button>{{/if}}
+      </span>
+    </label>
+    <label class="noel-field">
+      <span class="noel-label">{{localize "NOEL.Item.Heal"}}</span>
+      <input type="number" name="system.soin" value="{{system.soin}}" min="0" {{disabled (not editable)}} />
+    </label>
+    <label class="noel-field">
+      <span class="noel-label">{{localize "NOEL.Item.Quantity"}}</span>
+      <input type="number" name="system.quantite" value="{{system.quantite}}" min="0" {{disabled (not editable)}} />
+    </label>
+  </div>
+  <label class="noel-checkbox"><input type="checkbox" name="system.soinComplet" {{checked system.soinComplet}} {{disabled (not editable)}} /> {{localize "NOEL.Item.FullHeal"}}</label>
+
+  <fieldset>
+    <legend>{{localize "NOEL.Item.Effect"}}</legend>
+    <textarea name="system.effet" rows="3" {{disabled (not editable)}}>{{system.effet}}</textarea>
+  </fieldset>
+</section>

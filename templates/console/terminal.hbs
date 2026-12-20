@@ -1,0 +1,80 @@
+{{#if locked}}
+<div class="noel-login">
+  <div class="noel-login-card">
+    <i class="fas fa-sleigh noel-login-logo"></i>
+    <h2>NOEL-9000</h2>
+    <p class="noel-login-user"><i class="fas fa-user"></i> {{localize "NOEL.Explorer.User"}}</p>
+    <div class="noel-login-field">
+      <input type="password" name="password" autocomplete="off" placeholder="{{localize "NOEL.Explorer.Password"}}" />
+      <button type="submit"><i class="fas fa-arrow-right"></i></button>
+    </div>
+    {{#if notice.length}}
+    <div class="noel-login-error">{{#each notice}}<p>{{this}}</p>{{/each}}</div>
+    {{/if}}
+  </div>
+</div>
+{{else}}
+<div class="noel-desktop">
+  <header class="noel-toolbar">
+    <button type="button" data-action="go" data-path="{{parent}}" title="{{localize "NOEL.Explorer.Up"}}" {{#unless parent}}disabled{{/unless}}><i class="fas fa-arrow-up"></i></button>
+    <nav class="noel-crumbs">
+      {{#each crumbs}}
+      <a data-action="go" data-path="{{path}}" class="{{#if current}}is-current{{/if}}">{{label}}</a>
+      {{/each}}
+    </nav>
+    <label class="noel-address" title="{{localize "NOEL.Explorer.AddressHint"}}">
+      <i class="fas fa-terminal"></i>
+      <input type="text" name="address" autocomplete="off" spellcheck="false" placeholder="{{localize "NOEL.Explorer.Address"}}" />
+    </label>
+  </header>
+
+  <div class="noel-explorer">
+    <aside class="noel-places">
+      <p class="noel-places-title">{{localize "NOEL.Explorer.Places"}}</p>
+      {{#each places}}
+      <a class="noel-place is-{{status}}" data-action="go" data-path="{{path}}" title="{{name}}">
+        <i class="fas {{icon}}"></i> {{title}}
+      </a>
+      {{/each}}
+    </aside>
+
+    <section class="noel-files">
+      <h3>{{title}}</h3>
+      <p class="noel-files-description">{{#each description}}{{this}} {{/each}}</p>
+      <div class="noel-grid">
+        {{#each entries}}
+        <button type="button" class="noel-icon is-{{kind}}{{#if hidden}} is-masked{{/if}}{{#if locked}} is-locked{{/if}}" data-action="{{action}}" data-path="{{path}}" title="{{title}}">
+          <i class="fas {{icon}}"></i>
+          <span>{{name}}</span>
+        </button>
+        {{else}}
+        <p class="noel-muted">{{localize "NOEL.Explorer.Empty"}}</p>
+        {{/each}}
+      </div>
+    </section>
+  </div>
+
+  {{#if notice.length}}
+  <footer class="noel-notice">{{#each notice}}<p>{{this}}</p>{{/each}}</footer>
+  {{/if}}
+
+  {{#if opened}}
+  <div class="noel-viewer">
+    <div class="noel-viewer-window">
+      <header>
+        <span><i class="fas {{#if opened.isImage}}fa-file-image{{else}}fa-file-lines{{/if}}"></i> {{opened.name}}</span>
+        <button type="button" data-action="closeFile" title="{{localize "NOEL.Explorer.Close"}}"><i class="fas fa-xmark"></i></button>
+      </header>
+      {{#if opened.isImage}}
+      <figure>
+        <img src="{{opened.src}}" alt="{{opened.title}}" />
+        <figcaption><strong>{{opened.title}}</strong> — {{opened.caption}}</figcaption>
+      </figure>
+      {{else}}
+      <pre>{{opened.text}}</pre>
+      {{/if}}
+    </div>
+  </div>
+  {{/if}}
+</div>
+{{/if}}
