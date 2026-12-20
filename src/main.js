@@ -15,6 +15,7 @@ import { openTerminal, terminalApp } from "./console/terminal-app.js";
 import { openRace, raceApp } from "./console/race-app.js";
 import { installScenario, openPlayerGuide } from "./content/importer.js";
 import { HealthService } from "./health/health-service.js";
+import { assetUrl, configureAssets } from "./assets/assets.js";
 
 const INSTALL_OFFERED_SETTING = "installOffered";
 // Dernière image montrée par le MJ : on ne la rouvre pas à chaque mise à jour de la session.
@@ -27,7 +28,7 @@ function showImageEvent(event) {
   }
   shownImage.lastEventId = event.id;
   const { ImagePopout } = foundry.applications.apps;
-  new ImagePopout({ src: systemPath(event.image.src), caption: event.image.caption, window: { title: event.image.title } }).render({ force: true });
+  new ImagePopout({ src: assetUrl(systemPath(event.image.src)), caption: event.image.caption, window: { title: event.image.title } }).render({ force: true });
 }
 
 // Une fenêtre partagée (terminal, course) s'ouvre et se ferme chez les joueurs quand le MJ la montre
@@ -156,11 +157,12 @@ Hooks.on("renderActorDirectory", (app, html) => addDirectoryButtons(html));
 Hooks.on("renderGamePause", (app, html) => {
   const icon = html.querySelector("img");
   if (icon) {
-    icon.src = systemPath("assets/background/pause.png");
+    icon.src = assetUrl(systemPath("assets/background/pause.png"));
   }
 });
 
 Hooks.once("init", () => {
+  configureAssets();
   // Sans scène active, Foundry masque le plateau : le fond de la page (le Pôle Nord) se voit.
   document.body.classList.add("operation-noel-game");
   registerSettings();

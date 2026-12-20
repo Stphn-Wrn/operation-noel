@@ -45,6 +45,10 @@ Le MJ le montre aux joueurs, et toute la table voit le même écran. Mot de pass
 - **Horloges à dés** : modèle « Avant minuit », 3d6 de 18h à minuit.
 - **Lecteur YouTube synchronisé** : la musique de Noël de la pause, pour toute la table.
 
+## Sur The Forge
+
+The Forge ne sert pas les images d'un système installé depuis son manifeste hors du Bazaar. Le système le détecte et charge alors ses images depuis GitHub, au tag de la version installée (`v0.3.0`, par exemple). Ailleurs, rien ne change. Après une installation ou une mise à jour sur The Forge, relancez l'installation du scénario depuis la console MJ : les acteurs, objets et cartes déjà créés prennent les bonnes adresses.
+
 ## Développement
 
 ```bash

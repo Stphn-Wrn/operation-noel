@@ -319,16 +319,16 @@
 
 /* Les trois étapes : un décor de fond par étape (assets/race/*.jpg), une annonce à chaque passage. */
 .noel-race .noel-race-body.is-running { position: relative; padding: 0.5rem; border-radius: 8px; background-color: #dfe9f3; background-position: center; background-size: cover; transition: background-image 0.6s; }
-.noel-race .noel-race-body[data-stage="atelier"] { background-image: url("../assets/race/atelier.jpg"); }
-.noel-race .noel-race-body[data-stage="foret"] { background-image: url("../assets/race/foret.jpg"); }
-.noel-race .noel-race-body[data-stage="tempete"] { background-image: url("../assets/race/tempete.jpg"); }
+.noel-race .noel-race-body[data-stage="atelier"] { background-image: var(--noel-asset-race-atelier, url("../assets/race/atelier.jpg")); }
+.noel-race .noel-race-body[data-stage="foret"] { background-image: var(--noel-asset-race-foret, url("../assets/race/foret.jpg")); }
+.noel-race .noel-race-body[data-stage="tempete"] { background-image: var(--noel-asset-race-tempete, url("../assets/race/tempete.jpg")); }
 .noel-race .noel-race-body.is-running .noel-panel { background: rgba(255, 255, 255, 0.9); }
 .noel-race .noel-race-body.is-running .noel-live-header,
 .noel-race .noel-race-body.is-running .noel-stage-label { padding: 0.3rem 0.6rem; border-radius: 6px; background: rgba(250, 246, 238, 0.92); }
 .noel-race .noel-race-body[data-stage] .noel-road:not(.noel-blind) { background: linear-gradient(rgba(247, 251, 255, 0.62), rgba(247, 251, 255, 0.62)), var(--noel-stage-image, none) center / cover, linear-gradient(#dfe9f3, #f7fbff); }
-.noel-race .noel-race-body[data-stage="atelier"] .noel-road { --noel-stage-image: url("../assets/race/atelier.jpg"); }
-.noel-race .noel-race-body[data-stage="foret"] .noel-road { --noel-stage-image: url("../assets/race/foret.jpg"); }
-.noel-race .noel-race-body[data-stage="tempete"] .noel-road { --noel-stage-image: url("../assets/race/tempete.jpg"); }
+.noel-race .noel-race-body[data-stage="atelier"] .noel-road { --noel-stage-image: var(--noel-asset-race-atelier, url("../assets/race/atelier.jpg")); }
+.noel-race .noel-race-body[data-stage="foret"] .noel-road { --noel-stage-image: var(--noel-asset-race-foret, url("../assets/race/foret.jpg")); }
+.noel-race .noel-race-body[data-stage="tempete"] .noel-road { --noel-stage-image: var(--noel-asset-race-tempete, url("../assets/race/tempete.jpg")); }
 .noel-race .noel-stage-label { display: inline-block; margin: 0.4rem 0; font-weight: bold; color: var(--noel-green); }
 .noel-race .noel-stage-banner { display: none; position: absolute; top: 30%; left: 50%; z-index: 10; transform: translateX(-50%); width: min(90%, 520px); padding: 1rem 1.4rem; border: 3px solid var(--noel-gold); border-radius: 12px; text-align: center; background: rgba(31, 58, 40, 0.94); color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); pointer-events: none; }
 .noel-race .noel-stage-banner.is-visible { display: flex; flex-direction: column; gap: 0.3rem; animation: noel-stage-in 0.35s ease-out; }
@@ -336,14 +336,14 @@
 @keyframes noel-stage-in { from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); } to { opacity: 1; transform: translateX(-50%); } }
 
 /* Le traîneau, vu de dos (assets/race/traineau.png). */
-.noel-race .noel-sleigh-sprite { display: block; width: 72px; height: 72px; background: url("../assets/race/traineau.png") center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
+.noel-race .noel-sleigh-sprite { display: block; width: 72px; height: 72px; background: var(--noel-asset-race-traineau, url("../assets/race/traineau.png")) center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
 
 /* Les obstacles (assets/race/obstacle-*.png). */
 .noel-race .noel-obstacle-sprite { display: block; width: 58px; height: 58px; background: center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); }
-.noel-race .noel-obstacle-sprite.is-sapin { background-image: url("../assets/race/obstacle-sapin.png"); }
-.noel-race .noel-obstacle-sprite.is-bonhomme { background-image: url("../assets/race/obstacle-bonhomme.png"); }
-.noel-race .noel-obstacle-sprite.is-inspecteur { background-image: url("../assets/race/obstacle-inspecteur.png"); }
-.noel-race .noel-obstacle-sprite.is-travaux { background-image: url("../assets/race/obstacle-travaux.png"); }
+.noel-race .noel-obstacle-sprite.is-sapin { background-image: var(--noel-asset-race-obstacle-sapin, url("../assets/race/obstacle-sapin.png")); }
+.noel-race .noel-obstacle-sprite.is-bonhomme { background-image: var(--noel-asset-race-obstacle-bonhomme, url("../assets/race/obstacle-bonhomme.png")); }
+.noel-race .noel-obstacle-sprite.is-inspecteur { background-image: var(--noel-asset-race-obstacle-inspecteur, url("../assets/race/obstacle-inspecteur.png")); }
+.noel-race .noel-obstacle-sprite.is-travaux { background-image: var(--noel-asset-race-obstacle-travaux, url("../assets/race/obstacle-travaux.png")); }
 
 /* Les écrans illustrés des postes (assets/race/*.png) : l'image en haut, l'action dans un bandeau dessous. */
 .noel-race .noel-panel h3 { flex-wrap: wrap; }
@@ -365,10 +365,10 @@
 
 /* Pilote : les rênes en bas de l'écran noir, penchées vers le couloir. */
 .noel-race .noel-road.noel-blind { flex-direction: column; justify-content: flex-start; padding-top: 15%; }
-.noel-race .noel-reins { position: absolute; left: 10%; right: 10%; bottom: 0; height: 45%; background: url("../assets/race/pilote-renes.png") bottom center / contain no-repeat; transform: translateX(calc(var(--noel-lane, 0) * 10%)) rotate(calc(var(--noel-lane, 0) * 8deg)); transform-origin: bottom center; transition: transform 0.2s ease-out; }
+.noel-race .noel-reins { position: absolute; left: 10%; right: 10%; bottom: 0; height: 45%; background: var(--noel-asset-race-pilote-renes, url("../assets/race/pilote-renes.png")) bottom center / contain no-repeat; transform: translateX(calc(var(--noel-lane, 0) * 10%)) rotate(calc(var(--noel-lane, 0) * 8deg)); transform-origin: bottom center; transition: transform 0.2s ease-out; }
 
 /* Mécanicien : le moteur tremble avec la vitesse, fume avec la chaleur, s'éteint quand il cale. */
-.noel-race .noel-moteur { background-image: url("../assets/race/moteur.png"); }
+.noel-race .noel-moteur { background-image: var(--noel-asset-race-moteur, url("../assets/race/moteur.png")); }
 .noel-race .noel-engine-scene[data-level="3"] .noel-moteur { animation: noel-shake 0.25s infinite; }
 .noel-race .noel-engine-scene[data-level="4"] .noel-moteur { animation: noel-shake 0.12s infinite; }
 .noel-race .noel-engine-scene.is-hot .noel-moteur { filter: drop-shadow(0 0 14px rgba(220, 40, 20, 0.9)); }
@@ -380,24 +380,24 @@
 .noel-race .noel-engine-scene.is-stalled .noel-smoke span { background: rgba(40, 40, 40, 0.85); }
 
 /* Dresseur : le renne s'agite pendant un caprice, et boude si la lettre est ratée. */
-.noel-race .noel-renne { background-image: url("../assets/race/renne-calme.png"); }
+.noel-race .noel-renne { background-image: var(--noel-asset-race-renne-calme, url("../assets/race/renne-calme.png")); }
 .noel-race .noel-reindeer-scene.is-calling .noel-renne { animation: noel-wobble 0.4s infinite; }
-.noel-race .noel-reindeer-scene.is-sulking .noel-renne { background-image: url("../assets/race/renne-boude.png"); animation: none; }
+.noel-race .noel-reindeer-scene.is-sulking .noel-renne { background-image: var(--noel-asset-race-renne-boude, url("../assets/race/renne-boude.png")); animation: none; }
 
 /* Gardien : la cargaison au centre, le cadeau qui glisse du côté à rattraper. */
-.noel-race .noel-cargaison { background-image: url("../assets/race/cargaison.png"); inset: 5% 28%; }
-.noel-race .noel-cadeau { display: none; inset: auto; top: 30%; width: 24%; height: 50%; background-image: url("../assets/race/cadeau-glisse.png"); }
+.noel-race .noel-cargaison { background-image: var(--noel-asset-race-cargaison, url("../assets/race/cargaison.png")); inset: 5% 28%; }
+.noel-race .noel-cadeau { display: none; inset: auto; top: 30%; width: 24%; height: 50%; background-image: var(--noel-asset-race-cadeau-glisse, url("../assets/race/cadeau-glisse.png")); }
 .noel-race .noel-cargo-scene[data-side="right"] .noel-cadeau { display: block; right: 3%; animation: noel-wobble 0.3s infinite; }
 .noel-race .noel-cargo-scene[data-side="left"] .noel-cadeau { display: block; left: 3%; animation: noel-wobble-left 0.3s infinite; }
 
 /* Navigateur : la boussole, l'aiguille qui tourne. */
 .noel-race .noel-compass-scene { display: flex; align-items: center; justify-content: center; }
-.noel-race .noel-compass-dial { position: relative; height: 96%; aspect-ratio: 1; background: url("../assets/race/boussole-cadran.png") center / contain no-repeat; transition: filter 0.3s; }
+.noel-race .noel-compass-dial { position: relative; height: 96%; aspect-ratio: 1; background: var(--noel-asset-race-boussole-cadran, url("../assets/race/boussole-cadran.png")) center / contain no-repeat; transition: filter 0.3s; }
 .noel-race .noel-compass-dial.is-off { filter: drop-shadow(0 0 12px rgba(220, 40, 20, 0.9)); }
-.noel-race .noel-compass-hand { position: absolute; inset: 12%; background: url("../assets/race/boussole-aiguille.png") center / contain no-repeat; transform: rotate(var(--noel-needle, 0deg)); transition: transform 0.1s linear; }
+.noel-race .noel-compass-hand { position: absolute; inset: 12%; background: var(--noel-asset-race-boussole-aiguille, url("../assets/race/boussole-aiguille.png")) center / contain no-repeat; transform: rotate(var(--noel-needle, 0deg)); transition: transform 0.1s linear; }
 
 /* Radio : la tour de contrôle, centrée, clignote quand elle appelle. */
-.noel-race .noel-tour { background-image: url("../assets/race/tour-controle.png"); }
+.noel-race .noel-tour { background-image: var(--noel-asset-race-tour-controle, url("../assets/race/tour-controle.png")); }
 .noel-race .noel-radio-scene.is-calling .noel-tour { animation: noel-blink 0.6s infinite; }
 .noel-race .noel-radio-scene.is-held .noel-tour { filter: grayscale(0.6); }
 
@@ -406,7 +406,7 @@
 .noel-directory-buttons button { flex: 1 1 auto; width: auto; font-size: 0.85em; }
 
 /* Le fond par défaut : sans scène active, Foundry masque le plateau et montre le Pôle Nord. */
-body.game.operation-noel-game { background: #0d1a2b url("../assets/background/pole-nord.jpg") center / cover no-repeat fixed; }
+body.game.operation-noel-game { background: #0d1a2b var(--noel-asset-background-pole-nord, url("../assets/background/pole-nord.jpg")) center / cover no-repeat fixed; }
 
 /* La pause : la couronne, un peu plus grande que l'icône d'origine, et qui tourne lentement. */
 body.operation-noel-game #pause img { width: 140px; height: 140px; --fa-animation-duration: 12s; }

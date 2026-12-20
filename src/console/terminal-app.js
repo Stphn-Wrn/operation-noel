@@ -1,4 +1,5 @@
 import { systemPath, t } from "../constants.js";
+import { assetUrl } from "../assets/assets.js";
 import { explorerView } from "../rules/explorer.js";
 import { ConsoleStore } from "./store.js";
 
@@ -30,7 +31,7 @@ function crumbLabel(crumb) {
 
 function openedSource(opened) {
   if (opened.src) {
-    return systemPath(opened.src);
+    return assetUrl(systemPath(opened.src));
   }
   return null;
 }

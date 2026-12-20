@@ -12,3 +12,5 @@ A tiny Foundry VTT (v13–v14) system for a French comedy one-shot: up to 7 play
 - Works with **Dice Clocks** ("Before midnight" preset) and **Synced YouTube Player**.
 
 The scenario content is in French. Run the tests with `npm test`.
+
+**On The Forge**: The Forge does not serve the images of a system installed from its manifest outside the Bazaar. The system detects it and loads its images from GitHub instead, at the tag of the installed version. After installing or updating on The Forge, run the scenario installation again from the GM console so existing actors, items and scenes pick up the new addresses.
