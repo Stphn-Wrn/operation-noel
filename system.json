@@ -69,5 +69,12 @@
   },
   "primaryTokenAttribute": "pv",
   "initiative": "1d20",
-  "background": "systems/operation-noel/assets/background/pole-nord.jpg"
+  "background": "systems/operation-noel/assets/background/pole-nord.jpg",
+  "media": [
+    {
+      "type": "setup",
+      "url": "https://raw.githubusercontent.com/Stphn-Wrn/operation-noel/main/assets/background/pole-nord.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/Stphn-Wrn/operation-noel/main/assets/background/pole-nord.jpg"
+    }
+  ]
 }
