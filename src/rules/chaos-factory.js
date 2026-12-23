@@ -1,4 +1,5 @@
 import { CATASTROPHES } from "../data/catastrophes.js";
+import { COMPLICATIONS } from "../data/complications.js";
 import { GIFT_CONSTRAINTS, GIFT_TARGETS } from "../data/gifts.js";
 import { sceneById } from "../data/scenario.js";
 import { pick } from "./random-pick.js";
@@ -12,6 +13,14 @@ const CREATORS = {
       return null;
     }
     return { kind: "catastrophe", roll, text };
+  },
+
+  complication({ roll }) {
+    const text = COMPLICATIONS[roll - 1];
+    if (!text) {
+      return null;
+    }
+    return { kind: "complication", roll, text };
   },
 
   gift({ random }) {

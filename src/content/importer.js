@@ -3,6 +3,7 @@ import { CHARACTERS } from "../data/characters.js";
 import { NPCS } from "../data/npcs.js";
 import { ITEMS } from "../data/items.js";
 import { CATASTROPHES } from "../data/catastrophes.js";
+import { COMPLICATIONS } from "../data/complications.js";
 import { GIFT_CONSTRAINTS, GIFT_TARGETS } from "../data/gifts.js";
 import { GRINCH_EXIGENCES, GRINCH_REPLIQUES, GRINCH_SANCTIONS } from "../data/grinch.js";
 import { HANDBOOK } from "../data/handbook.js";
@@ -41,6 +42,7 @@ function contentPlan() {
       kind: "table",
       definitions: [
         { key: "catastrophes", name: "Catastrophes (D20)", entries: CATASTROPHES },
+        { key: "complications", name: "Complications (D20)", entries: COMPLICATIONS },
         { key: "gift-targets", name: "Cadeau — cibles", entries: GIFT_TARGETS },
         { key: "gift-constraints", name: "Cadeau — contraintes", entries: GIFT_CONSTRAINTS },
         { key: "grinch-repliques", name: "Grinch — répliques (D20)", entries: GRINCH_REPLIQUES },

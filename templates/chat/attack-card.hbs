@@ -9,5 +9,6 @@
   <div class="noel-card-buttons">
     {{#if hit}}<button type="button" data-noel-action="attackDamage"><i class="fas fa-burst"></i> {{localize "NOEL.Attack.Damage" formula=damage}}</button>{{/if}}
     {{#if canRescue}}<button type="button" data-noel-action="rescueAttack"><i class="fas fa-star"></i> {{localize "NOEL.Attack.RescueButton"}}</button>{{/if}}
+    {{#if complication}}<button type="button" data-noel-action="complication" data-noel-gm><i class="fas fa-triangle-exclamation"></i> {{localize "NOEL.Console.Complication"}}</button>{{/if}}
   </div>
 </div>

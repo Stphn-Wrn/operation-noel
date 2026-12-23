@@ -5,7 +5,7 @@ import { ObjetModel } from "./models/item-model.js";
 import { CharacterSheet } from "./sheets/character-sheet.js";
 import { NpcSheet } from "./sheets/npc-sheet.js";
 import { ObjetSheet } from "./sheets/item-sheet.js";
-import { bindChatCard, drawGift, rollAttack, rollCatastrophe, rollTest } from "./dice/rolls.js";
+import { bindChatCard, drawGift, rollAttack, rollCatastrophe, rollComplication, rollTest } from "./dice/rolls.js";
 import { initialSession } from "./rules/console-session.js";
 import { ConsoleStore, onSocketMessage, registerSocket } from "./console/store.js";
 import { RaceHost } from "./console/race-host.js";
@@ -169,7 +169,7 @@ Hooks.once("init", () => {
   registerKeybindings();
   registerDocuments();
   ConsoleStore.onEvent(announceConsoleEvent);
-  game.system.api = { openConsole, openTerminal, openRace, openPlayerGuide, rollTest, rollAttack, health: HealthService, rollCatastrophe, drawGift, installScenario, store: ConsoleStore };
+  game.system.api = { openConsole, openTerminal, openRace, openPlayerGuide, rollTest, rollAttack, health: HealthService, rollCatastrophe, rollComplication, drawGift, installScenario, store: ConsoleStore };
 });
 
 Hooks.once("ready", () => {

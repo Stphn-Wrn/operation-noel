@@ -1,3 +1,5 @@
+import { COMPLICATIONS } from "./complications.js";
+
 // Livret MJ, une page de journal par chapitre.
 export const HANDBOOK = {
   key: "livret",
@@ -31,6 +33,9 @@ export const HANDBOOK = {
 <tr><td>9–14</td><td>Réussite avec complication</td></tr>
 <tr><td>15–19</td><td>Réussite</td></tr>
 <tr><td>20+</td><td>Réussite spectaculaire</td></tr></table>
+<h3>Complications (D20)</h3>
+<p>Une complication ne fait jamais échouer l'action : elle a lieu, mais elle coûte quelque chose. Improvisez-la selon la scène, ou tirez-la avec le bouton « Complication D20 » (sur la carte du jet ou dans la console). Elle vaut aussi pour une attaque spectaculaire ratée ou un raté rattrapé au Panache.</p>
+<ol>${COMPLICATIONS.map((complication) => `<li>${complication}</li>`).join("")}</ol>
 <ul><li><strong>Bricole</strong> : réparer, hacker, fabriquer, manipuler.</li><li><strong>Baratin</strong> : négocier, mentir, convaincre, improviser.</li><li><strong>Baston</strong> : combattre, intimider, foncer, résister.</li></ul>
 <h2>Panache</h2>
 <p>Chaque personnage commence avec 2 points. Un point permet de : ajouter +5 à un jet ; décrire un détail narratif favorable ; transformer un échec en réussite avec complication.</p>
@@ -301,17 +306,24 @@ export const HANDBOOK = {
 <li>Elle nomme les trois pièces, répare elle-même la dernière en soupirant, et les rennes acceptent le vol d'essai : lancez la course.</li></ol>
 <h2>Récompense et transition</h2>
 <p>Au sommet du Grand Sapin, les joueurs décrochent le <strong>fragment bleu</strong>. Avec la course en direct, il est coché tout seul ; sinon, cochez-le dans la section « Fragments de clé » de la console : toute la table voit le compteur passer à 2/3. Si le représentant syndical de la scène 2 est dans le traîneau, il prend des notes sur chaque manœuvre.</p>
-<blockquote><p>Le traîneau se pose dans un nuage de neige. Les rennes se félicitent, l'un d'eux pleure un peu. Puis une sirène retentit : « Pause réglementaire. Tout le personnel est prié de quitter son poste pendant dix minutes. »</p></blockquote>
+<blockquote><p>Le traîneau se pose dans un nuage de neige. Les rennes se félicitent, l'un d'eux pleure un peu. Puis une sirène retentit : « Pause réglementaire. Tout le personnel est prié de quitter son poste pendant dix minutes et de rejoindre la cantine, conformément à la convention collective. Goûter offert. »</p></blockquote>
+<p>La balise du fragment, dans le chat, vient de localiser le dernier fragment : « CANTINE — contenant comestible, 38 °C. Rythme cardiaque détecté. » Laissez la table faire le lien entre la pause, le goûter et ce signal.</p>
 <p>Passez à la pause dans la console.</p>`
     },
     {
       name: "6. Pause",
-      html: `<p><em>02:00–02:10 · 10 minutes</em></p><p>Lancez une musique de Noël (le module « Lecteur YouTube synchronisé » s'en charge pour toute la table).</p><p>« Le comité de direction vous remercie de votre engagement. Votre pause est considérée comme du temps de travail non rémunéré. »</p>`
+      html: `<p><em>02:00–02:10 · 10 minutes</em></p><p>Dans la fiction, la pause se prend devant les portes de la cantine, fermées « pour mise en place du goûter ». De l'autre côté, quelque chose respire. Les joueurs y entrent à la reprise.</p><p>Lancez une musique de Noël (le module « Lecteur YouTube synchronisé » s'en charge pour toute la table).</p><p>« Le comité de direction vous remercie de votre engagement. Votre pause est considérée comme du temps de travail non rémunéré. »</p>`
     },
     {
       name: "7. Scène 4 — La cantine démoniaque",
       html: `<p><em>02:10–02:35 · 25 minutes</em></p>
 <p><strong>Objectif :</strong> calmer, vaincre ou convaincre la bûche démoniaque pour récupérer le <strong>fragment vert</strong>. C'est une scène courte et rythmée : maximum 4 rounds de combat.</p>
+<h2>Pourquoi les joueurs viennent, et pourquoi la bûche</h2>
+<ul>
+<li><strong>Ils viennent pour la pause.</strong> La sirène de fin du garage envoie tout le personnel à la cantine pour le goûter. La scène démarre quand les portes s'ouvrent.</li>
+<li><strong>Ils savent ce qu'ils cherchent.</strong> Depuis le fragment précédent, la balise du chat dit : « CANTINE — contenant comestible, 38 °C. Rythme cardiaque détecté. » Dans le terminal, <code>alerte_buche.txt</code> précise que le dessert brille en vert de l'intérieur et parle de sa fève.</li>
+<li><strong>Le fragment est sa fève.</strong> Pour le récupérer, il faut couper la bûche, et la bûche refuse. C'est le conflit de la scène : elle ne rendra la fève que si on la bat, si on l'attendrit, ou si on la reconnaît enfin comme dessert principal.</li>
+</ul>
 <h2>Préparation</h2>
 <ul>
 <li>Passez à la scène « Cantine démoniaque » dans la console.</li>
@@ -320,9 +332,9 @@ export const HANDBOOK = {
 <li>Gardez sous la main l'objet « Crème anglaise » (dossier Opération Noël des objets) : vous le donnerez aux joueurs s'ils la fabriquent.</li>
 </ul>
 <h2>Mise en place (à lire)</h2>
-<blockquote><p>La cantine est vide. Ça sent le chocolat chaud et le marron grillé. Sur la grande table, sous une cloche à dessert géante, quelque chose respire. Une étiquette est scotchée dessus : « RÉSERVÉ — NE PAS TOUCHER ». La cloche tremble. Les fourchettes s'entrechoquent dans leur bac. Et soudain, deux yeux jaunes s'allument sous le verre.</p></blockquote>
-<p>Dès qu'un joueur touche la cloche, regarde la bûche de travers ou prononce le mot « dessert », elle se réveille et hurle :</p>
-<blockquote><p>« VOUS AVEZ PRIS MON CRÉNEAU DE RÉSERVATION. »</p></blockquote>
+<blockquote><p>Les portes de la cantine s'ouvrent enfin. La salle est vide : pas de goûter, pas de lutins. Ça sent le chocolat chaud et le marron grillé. Sur la grande table, sous une cloche à dessert géante, quelque chose respire, et une lueur verte pulse à l'intérieur, au rythme d'un cœur. À côté, un couteau à bûche long comme un bras. Une étiquette est scotchée sur la cloche : « RÉSERVÉ — NE PAS TOUCHER ». La cloche tremble. Les fourchettes s'entrechoquent dans leur bac. Et soudain, deux yeux jaunes s'allument sous le verre.</p></blockquote>
+<p>Dès qu'un joueur touche la cloche ou le couteau, regarde la bûche de travers ou prononce le mot « dessert », elle se réveille et hurle :</p>
+<blockquote><p>« VOUS AVEZ PRIS MON CRÉNEAU DE RÉSERVATION. ET MAINTENANT VOUS VOULEZ MA FÈVE ? PERSONNE NE ME COUPE. »</p></blockquote>
 <h2>Le lieu, coin par coin</h2>
 <p>Sur la carte « Cantine » : la cuisine à gauche (sol de pierre, fours), le réfectoire à droite (parquet, grandes tables), séparés par le comptoir de service. Deux petites salles au fond, en haut à droite. La porte d'entrée est en bas.</p>
 <table><tr><th>Où</th><th>Ce qu'on voit</th><th>Si on fouille</th></tr>
@@ -364,7 +376,7 @@ export const HANDBOOK = {
 <li>« MON ENNEMIE VIENT D'UN PAYS DE L'AUTRE CÔTÉ DE LA MANCHE. ELLE A BON GOÛT. MALHEUREUSEMENT. »</li>
 <li>« D'ACCORD. RECONNAISSEZ-MOI COMME DESSERT PRINCIPAL ET NON COMME ACCOMPAGNEMENT. » La bûche se rend.</li></ol>
 <h2>Récompense et transition</h2>
-<p>Vaincue, calmée ou convaincue, la bûche crache le <strong>fragment vert</strong> : c'était sa fève. Cochez-le dans la console : le compteur passe à 3/3 et la salle serveur s'ouvre dans le terminal.</p>
+<p>Vaincue, calmée ou convaincue, la bûche crache le <strong>fragment vert</strong>, sa fève, sans qu'on ait eu besoin de la couper. Cochez-le dans la console : le compteur passe à 3/3 et la salle serveur s'ouvre dans le terminal.</p>
 <blockquote><p>Un bip retentit dans toutes les poches. Sur chaque écran du Pôle Nord, le même message : « CLÉ D'ACCÈS COMPLÈTE. Le directeur vous attend en salle serveur. Merci d'essuyer vos pieds. »</p></blockquote>
 <p>Passez à la scène finale dans la console. Les joueurs cliquent sur « Salle serveur » dans le terminal.</p>`
     },

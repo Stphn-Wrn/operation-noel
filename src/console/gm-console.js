@@ -3,7 +3,7 @@ import { FRAGMENTS, SCENES, SESSION_MINUTES } from "../data/scenario.js";
 import { formatClock, sceneReport } from "../rules/timer.js";
 import { gainPanache } from "../rules/panache.js";
 import { allImages } from "../rules/network.js";
-import { drawGift, rollCatastrophe } from "../dice/rolls.js";
+import { drawGift, rollCatastrophe, rollComplication } from "../dice/rolls.js";
 import { installScenario } from "../content/importer.js";
 import { ConsoleStore } from "./store.js";
 import { openTerminal } from "./terminal-app.js";
@@ -55,6 +55,7 @@ export class GmConsole extends HandlebarsApplicationMixin(ApplicationV2) {
       hint: () => ConsoleStore.dispatch({ type: "nextHint" }),
       fragment: (event, target) => ConsoleStore.dispatch({ type: "toggleFragment", fragment: target.dataset.fragment }),
       catastrophe: () => rollCatastrophe(),
+      complication: () => rollComplication(),
       gift: () => drawGift(),
       panache: GmConsole.#onPanache,
       sheet: (event, target) => game.actors.get(target.dataset.actorId)?.sheet.render({ force: true }),

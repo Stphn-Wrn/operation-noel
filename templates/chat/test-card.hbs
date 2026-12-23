@@ -8,5 +8,6 @@
   <div class="noel-card-buttons">
     {{#if canRescue}}<button type="button" data-noel-action="rescue"><i class="fas fa-star"></i> {{localize "NOEL.Roll.RescueButton"}}</button>{{/if}}
     {{#if isCatastrophe}}<button type="button" data-noel-action="catastrophe" data-noel-gm><i class="fas fa-bomb"></i> {{localize "NOEL.Console.Catastrophe"}}</button>{{/if}}
+    {{#if isComplication}}<button type="button" data-noel-action="complication" data-noel-gm><i class="fas fa-triangle-exclamation"></i> {{localize "NOEL.Console.Complication"}}</button>{{/if}}
   </div>
 </div>

@@ -82,7 +82,8 @@ export async function renderTestCard(test, roll) {
     panacheSpent: test.panacheSpent,
     rescued: test.rescued,
     canRescue: rescue(test.outcome) !== null && !test.rescued,
-    isCatastrophe: test.outcome === "catastrophe"
+    isCatastrophe: test.outcome === "catastrophe",
+    isComplication: test.outcome === "complication"
   });
 }
 
@@ -262,6 +263,12 @@ export async function rollCatastrophe() {
   return postEvent({ icon: "fa-bomb", title: t("NOEL.Chat.Catastrophe", { roll: roll.total }), body: event.text, rolls: [roll] });
 }
 
+export async function rollComplication() {
+  const roll = await DiceAdapter.evaluate("1d20");
+  const event = createChaosEvent("complication", { roll: roll.total });
+  return postEvent({ icon: "fa-triangle-exclamation", title: t("NOEL.Chat.Complication", { roll: roll.total }), body: event.text, rolls: [roll] });
+}
+
 export async function drawGift() {
   const event = createChaosEvent("gift", { random: Math.random });
   const body = `<p><strong>${t("NOEL.Chat.GiftTarget")}</strong> ${event.target}</p><p><strong>${t("NOEL.Chat.GiftConstraint")}</strong> ${event.constraint}</p><p class="noel-muted">${t("NOEL.Chat.GiftRules")}</p>`;
@@ -278,6 +285,7 @@ const OWNER_BUTTONS = {
 // Boutons du MJ.
 const GM_BUTTONS = {
   catastrophe: () => rollCatastrophe(),
+  complication: () => rollComplication(),
   applyDamage: (message) => applyDamage(message),
   applyHeal: (message) => applyHealCard(message)
 };

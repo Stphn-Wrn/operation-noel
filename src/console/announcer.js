@@ -4,24 +4,35 @@ import { postEvent } from "../chat/events.js";
 import { HealthService } from "../health/health-service.js";
 import { SoundAdapter } from "../adapters/sound-adapter.js";
 import { arrivalText, raceSummary } from "./race-app.js";
+import { remainingSignals } from "../rules/fragment-locator.js";
+
+// Après chaque fragment : le compteur, puis la balise qui localise ceux qui manquent.
+function keyStatusLines(session) {
+  const found = FRAGMENTS.filter((fragment) => session.fragments[fragment]).length;
+  const signals = remainingSignals(session.fragments);
+  const lines = [t("NOEL.Chat.FragmentCount", { found, total: FRAGMENTS.length })];
+  if (signals.length > 0) {
+    lines.push(`<strong>${t("NOEL.Chat.FragmentSignals")}</strong>`);
+    lines.push(...signals.map((signal) => t("NOEL.Chat.FragmentSignal", { color: t(`NOEL.Fragments.${signal.fragment}`), text: signal.text })));
+  }
+  return lines;
+}
 
 // Ce que la table voit et entend quand la console change. Une réaction par type d'événement.
 const REACTIONS = {
   async fragmentFound(event, session) {
     SoundAdapter.play("fragmentFound");
-    const found = FRAGMENTS.filter((fragment) => session.fragments[fragment]).length;
     await postEvent({
       icon: "fa-key",
       title: t("NOEL.Chat.FragmentFound", { color: t(`NOEL.Fragments.${event.fragment}`) }),
-      body: `<p>${t("NOEL.Chat.FragmentCount", { found, total: FRAGMENTS.length })}</p>`
+      body: keyStatusLines(session).map((line) => `<p>${line}</p>`).join("")
     });
   },
 
   // Arrivée au Grand Sapin : le fragment bleu est coché par la console, la table l'apprend ici, avec le bilan.
   async raceFinished(event, session) {
     SoundAdapter.play("fragmentFound");
-    const found = FRAGMENTS.filter((fragment) => session.fragments[fragment]).length;
-    const lines = [arrivalText(event), ...raceSummary(event), t("NOEL.Chat.FragmentCount", { found, total: FRAGMENTS.length })];
+    const lines = [arrivalText(event), ...raceSummary(event), ...keyStatusLines(session)];
     await postEvent({
       icon: "fa-sleigh",
       title: t("NOEL.Race.Finished"),

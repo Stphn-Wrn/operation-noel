@@ -5,6 +5,13 @@ export const SESSION_MINUTES = 240;
 
 export const FRAGMENTS = ["rouge", "bleu", "vert"];
 
+// Ce que la balise NOËL-9000 dit d'un fragment tant qu'il manque : elle oriente les joueurs vers la scène suivante.
+export const FRAGMENT_SIGNALS = {
+  rouge: "FABRIQUE — signal immobile, à côté d'un stylo. Statut : confisqué par le syndicat.",
+  bleu: "GARAGE — signal à 40 mètres d'altitude, au sommet du Grand Sapin.",
+  vert: "CANTINE — contenant comestible, 38 °C. Rythme cardiaque détecté."
+};
+
 export const SCENES = [
   {
     id: "briefing",
@@ -56,7 +63,7 @@ export const SCENES = [
     start: 120,
     minutes: 10,
     speaker: "Comité de direction",
-    hints: ["« Le comité de direction vous remercie de votre engagement. Votre pause est considérée comme du temps de travail non rémunéré. »"]
+    hints: ["« Le comité de direction vous remercie de votre engagement. Votre pause est considérée comme du temps de travail non rémunéré. Elle se prend à la cantine. »"]
   },
   {
     id: "cantine",

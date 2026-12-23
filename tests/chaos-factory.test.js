@@ -9,6 +9,16 @@ test("une catastrophe correspond à la face du d20", () => {
   assert.match(event.text, /raclette/);
 });
 
+test("une complication correspond à la face du d20, et rien hors du dé", () => {
+  const first = createChaosEvent("complication", { roll: 1 });
+  const none = createChaosEvent("complication", { roll: 21 });
+
+  assert.equal(first.kind, "complication");
+  assert.equal(first.roll, 1);
+  assert.match(first.text, /formulaire/);
+  assert.equal(none, null);
+});
+
 test("un cadeau combine une cible et une contrainte tirées au hasard", () => {
   const event = createChaosEvent("gift", { random: () => 0 });
 

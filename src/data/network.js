@@ -144,8 +144,8 @@ export const NETWORK = {
       description: ["Ça sent le chocolat. Quelque chose de très grand respire sous une cloche à dessert."],
       files: {
         "recette_tachee.jpg": image("recette-tachee", "network/recette-tachee.jpg", "Fiche recette (tachée)", "Punaisée près du frigo. Quelqu'un a renversé son café sur le titre."),
-        "menu.txt": text("MENU DU 24/12", "Entrée : soupe de marrons.", "Plat : dinde (en grève elle aussi).", "Dessert : BÛCHE (réservation : NE PAS TOUCHER)."),
-        "alerte_buche.txt": text("ALERTE HYGIÈNE : le dessert a des yeux.", "Ne pas le contrarier. Il est très attaché à son créneau.")
+        "menu.txt": text("MENU DU 24/12", "Entrée : soupe de marrons.", "Plat : dinde (en grève elle aussi).", "Dessert : BÛCHE (réservation : NE PAS TOUCHER).", "Fève surprise incluse : ne pas avaler."),
+        "alerte_buche.txt": text("ALERTE HYGIÈNE : le dessert a des yeux.", "Ne pas le contrarier. Il est très attaché à son créneau.", "Depuis 17h46, il brille en vert de l'intérieur. Il prétend que c'est sa fève et refuse qu'on le coupe.")
       },
       dirs: {}
     },
