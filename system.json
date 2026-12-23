@@ -2,7 +2,7 @@
   "id": "operation-noel",
   "title": "Opération Noël, bordel !",
   "description": "Un mini-système maison pour un one-shot humoristique de 4 heures : 1d20 + caractéristique, Panache, pré-tirés, console du MJ avec chrono de scène, indices et catastrophes, et terminal du Pôle Nord partagé avec les joueurs.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -14,7 +14,7 @@
   ],
   "url": "https://github.com/Stphn-Wrn/operation-noel",
   "manifest": "https://raw.githubusercontent.com/Stphn-Wrn/operation-noel/main/system.json",
-  "download": "https://github.com/Stphn-Wrn/operation-noel/releases/download/v0.2.1/operation-noel.zip",
+  "download": "https://github.com/Stphn-Wrn/operation-noel/releases/download/v0.2.2/operation-noel.zip",
   "license": "MIT",
   "socket": true,
   "esmodules": [
